@@ -50,6 +50,10 @@ to test rerouting.
 - **Live directions:** each GPS fix is matched to the nearest point on the route. The banner shows the next turn and
   the distance to it, spoken directions announce each turn (mute with 🔊), and the screen is kept awake where the
   browser allows it. Three fixes in a row more than ~25 m from the route trigger a new route from where you are.
+- **Background map:** [OpenFreeMap](https://openfreemap.org) (free, no account or API key) in its soft "Positron"
+  style, warmed up with green lawns and a blue lake, or its "Dark" style in dark mode. Drawn with MapLibre GL through the
+  maplibre-gl-leaflet plugin. If those can't load, the app falls back to standard OpenStreetMap tiles, toned down.
+  Walkways are drawn in full only while editing the map; otherwise only marked problems (stairs, steep, curbs) show.
 - **Colors:** the HWS palette lives in CSS variables at the top of `index.html` (`--hws-purple`, `--hobart-orange`,
   `--ws-green`). The values are close approximations; swap in the official brand values if you have them.
 

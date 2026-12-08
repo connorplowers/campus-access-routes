@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Campus Access Routes</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.css">
 <style>
   :root {
     --bg: #ffffff; --card: #ffffff; --soft: #f3f2f7; --text: #1b1a22; --muted: #5c5a6b; --line: #e2e0ea;
@@ -270,6 +271,12 @@
   .recenter { position: fixed; z-index: 1002; left: 50%; transform: translateX(-50%); bottom: calc(96px + env(safe-area-inset-bottom));
     border: none; border-radius: 999px; background: var(--card); color: var(--text); box-shadow: var(--shadow);
     padding: 10px 18px; font-weight: 700; font-size: 15px; align-items: center; gap: 8px; }
+  .bldg-label { display: flex; align-items: center; justify-content: center; pointer-events: none; }
+  .bldg-label span { font: 600 11px/1.15 system-ui, -apple-system, sans-serif; color: #3b2a63; text-align: center;
+    text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 4px #fff; }
+  @media (prefers-color-scheme: dark) { .bldg-label span { color: #ece6ff; text-shadow: 0 0 2px #000, 0 0 3px #000, 0 0 4px #000; } }
+  .leaflet-container { background: var(--bg); }
+  .soft-tiles { filter: saturate(.55) brightness(1.04) contrast(.92); }
   .me { position: relative; width: 22px; height: 22px; }
   .me-dot { position: absolute; inset: 0; border-radius: 50%; background: var(--me); border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
   .me-arrow { position: absolute; left: 50%; top: 50%; width: 0; height: 0; margin: -26px 0 0 -9px; display: none;
@@ -375,7 +382,7 @@
       </ol>
       <div class="stat" id="editCount"></div>
       <div class="legend">
-        <span class="swatch" style="background:#77738a"></span><span>Not checked yet</span>
+        <span class="swatch" style="background:#77738a"></span><span>Not checked yet (shown while editing)</span>
         <span class="swatch" style="background:var(--ok)"></span><span>Checked: step-free</span>
         <span class="swatch" style="background:var(--stairs)"></span><span>Stairs</span>
         <span class="swatch" style="background:var(--steep)"></span><span>Steep slope</span>
@@ -464,6 +471,8 @@
 </dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js"></script>
+<script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script>
 <script src="data/campus-graph.js"></script>
 <script>
 "use strict";
@@ -694,9 +703,39 @@ function showCampus() { centerOn(campusCenter, isPhone() ? 16 : 17, false); }
 map.setView(campusCenter, 16);
 // Re-centre once layout has settled; measuring during the first paint can see a zero-size map.
 window.addEventListener("load", () => { map.invalidateSize(); if (!(places.from && places.to)) showCampus(); });
-L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-  maxZoom: 20, maxNativeZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-}).addTo(map);
+// Background map: OpenFreeMap's soft "Positron" style, or "Dark" in dark mode. Free, no account and no API key.
+// If its libraries can't load, fall back to standard OpenStreetMap tiles, toned down.
+const darkMQ = matchMedia("(prefers-color-scheme: dark)");
+const styleUrl = dark => `https://tiles.openfreemap.org/styles/${dark ? "dark" : "positron"}`;
+let baseMap = null;
+if (window.maplibregl && L.maplibreGL) {
+  baseMap = L.maplibreGL({ style: styleUrl(darkMQ.matches), interactive: false,
+    attribution: '<a href="https://openfreemap.org">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/">OpenMapTiles</a> Data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
+} else {
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 20, maxNativeZoom: 19, className: "soft-tiles",
+    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
+}
+// Warm up the light style a little: soft green lawns and parks, a bluer lake, a warmer background.
+function warmUp() {
+  const m = baseMap && baseMap.getMaplibreMap();
+  if (!m || darkMQ.matches || !m.getLayer("park")) return;
+  const set = (id, prop, v) => { if (m.getLayer(id)) m.setPaintProperty(id, prop, v); };
+  set("background", "background-color", "#f6f4ee");
+  set("park", "fill-color", "#d6eacb");
+  set("landcover_wood", "fill-color", "#c9e2bd");
+  set("water", "fill-color", "#b8d8ec");
+  set("waterway", "line-color", "#a9cfe6");
+  set("building", "fill-color", "#ecebe6");
+  if (!m.getLayer("hws-grass") && m.getSource("openmaptiles")) {
+    const src = "openmaptiles";
+    m.addLayer({ id: "hws-grass", type: "fill", source: src, "source-layer": "landcover",
+      filter: ["in", ["get", "class"], ["literal", ["grass", "farmland"]]],
+      paint: { "fill-color": "#dcedd3", "fill-opacity": 0.9 } }, "water");
+  }
+}
+if (baseMap) baseMap.getMaplibreMap().on("styledata", warmUp);
+const baseTiles = { setUrl: url => { if (baseMap) baseMap.getMaplibreMap().setStyle(url); } };
+const tileUrl = styleUrl;
 
 function fitOpts() {
   const v = insets();
@@ -706,15 +745,28 @@ function fitOpts() {
 
 const css = getComputedStyle(document.documentElement);
 const colorOf = v => v.startsWith("var(") ? css.getPropertyValue(v.slice(4, -1)).trim() : v;
+// Walkways are only drawn in full while editing the map. Otherwise just the problems (stairs, steep, curbs, blocked)
+// show, so the map stays calm.
+let showAllPaths = false;
 function segStyle(s) {
   const cond = segCondition(s);
-  if (cond) return { color: colorOf(FLAGS[cond].color), weight: cond === "ok" ? 4 : 5, opacity: 0.95,
-                     dashArray: cond === "rough" ? "6 5" : cond === "blocked" ? "2 6" : null };
-  return ROADS.has(s.kind) ? { color: "#9a97a8", weight: 2, opacity: 0.6, dashArray: null }
-                           : { color: "#77738a", weight: 3, opacity: 0.8, dashArray: null };
+  const dash = cond === "rough" ? "6 5" : cond === "blocked" ? "2 6" : null;
+  if (showAllPaths) {
+    if (cond) return { color: colorOf(FLAGS[cond].color), weight: cond === "ok" ? 6 : 7, opacity: 0.95, dashArray: dash };
+    return ROADS.has(s.kind) ? { color: "#9a97a8", weight: 4, opacity: 0.7, dashArray: null }
+                             : { color: "#77738a", weight: 5, opacity: 0.85, dashArray: null };
+  }
+  if (!cond) return { opacity: 0, weight: 3, dashArray: null };
+  if (cond === "ok") return { color: colorOf(FLAGS.ok.color), weight: 3, opacity: 0.45, dashArray: null };
+  if (cond === "rough") return { color: colorOf(FLAGS.rough.color), weight: 3, opacity: 0.55, dashArray: dash };
+  return { color: colorOf(FLAGS[cond].color), weight: 5, opacity: 0.9, dashArray: dash };
 }
 
-const BUILDING_STYLE = { color: "#6b5a8e", weight: 1.2, fillColor: "#7d6aa3", fillOpacity: 0.16 };
+// Campus buildings: soft lavender, so they stand out from the town without shouting.
+let BUILDING_STYLE;
+const setBuildingStyle = dark => { BUILDING_STYLE = dark ? { color: "#8f7cc7", weight: 1, fillColor: "#6a55a8", fillOpacity: 0.45 }
+                                                         : { color: "#b3a3dc", weight: 1, fillColor: "#d4c8f2", fillOpacity: 0.7 }; };
+setBuildingStyle(darkMQ.matches);
 const buildingLayers = new Map();
 C.buildings.forEach(b => {
   const poly = (b.point ? L.circleMarker(b.center, { ...BUILDING_STYLE, radius: 9, fillOpacity: 0.35, renderer: canvas })
@@ -728,6 +780,14 @@ C.buildings.forEach(b => {
   });
   buildingLayers.set(b.id, poly);
 });
+// Name labels on the map once zoomed in far enough to read them.
+const shortName = n => n.split(" (")[0].split(" / ")[0].replace(/^The /, "").replace(" for the Performing Arts", "").replace(" for Sports and Recreation", "");
+const labelLayer = L.layerGroup(C.buildings.map(b => L.marker(b.center, { interactive: false, keyboard: false,
+  icon: L.divIcon({ className: "bldg-label", iconSize: [130, 34], iconAnchor: [65, 17], html: `<span>${esc(shortName(b.name))}</span>` }) })));
+const updateLabels = () => { if (map.getZoom() >= 18) labelLayer.addTo(map); else labelLayer.remove(); };
+map.on("zoomend", updateLabels); updateLabels();
+darkMQ.addEventListener("change", e => { baseTiles.setUrl(tileUrl(e.matches)); setBuildingStyle(e.matches); highlightBuildings();
+  if (places.from && places.to) go({ keepView: true }); });
 function highlightBuildings() {
   buildingLayers.forEach((poly, id) => {
     const isFrom = places.from && places.from.b && places.from.b.id === id, isTo = places.to && places.to.b && places.to.b.id === id;
@@ -782,7 +842,6 @@ const KeyCtl = L.Control.extend({ options: { position: "topright" }, onAdd() {
   wrap.innerHTML = `<button class="map-ctl" aria-expanded="false" aria-label="Show map key" title="Map key">🗺</button>
     <div class="key-box" hidden><b>Map key</b><div class="legend">
       <span class="swatch" style="background:#4f2683;height:7px"></span><span>Your route</span>
-      <span class="swatch" style="background:#77738a"></span><span>Path (not checked)</span>
       <span style="text-align:center;color:#1a73e8">●</span><span>You</span>
       <span class="swatch" style="background:${colorOf("var(--ok)")}"></span><span>Checked step-free</span>
       <span class="swatch" style="background:${colorOf("var(--stairs)")}"></span><span>Stairs</span>
@@ -1100,7 +1159,7 @@ function go({ keepView = false, instant = false } = {}) {
   routeFailed = false;
   const line = r.path.map(n => N[n]);
   L.polyline(line, { color: "#ffffff", weight: 11, opacity: 0.95, renderer: canvas, interactive: false }).addTo(routeLayer);
-  L.polyline(line, { color: colorOf("var(--route)"), weight: 7, renderer: canvas, interactive: false }).addTo(routeLayer);
+  L.polyline(line, { color: darkMQ.matches ? "#b49be8" : colorOf("var(--route)"), weight: 7, renderer: canvas, interactive: false }).addTo(routeLayer);
   r.segs.forEach((si, i) => {             // paint problem spots on top of the route
     const c = segCondition(C.segments[si]);
     if (c && c !== "ok") L.polyline([N[r.path[i]], N[r.path[i + 1]]], { color: colorOf(FLAGS[c].color), weight: 7, renderer: canvas, interactive: false }).addTo(routeLayer);
@@ -1175,7 +1234,8 @@ function setEditing(on) {
   document.body.classList.toggle("editing", on);
   stopPicking(); map.closePopup();
   // Paths only take taps while editing, so taps on buildings are not stolen by the walkways inside them.
-  segLayers.forEach((l, i) => { l.options.interactive = on; l.setStyle({ weight: segStyle(C.segments[i]).weight + (on ? 2 : 0) }); });
+  showAllPaths = on;
+  segLayers.forEach((l, i) => { l.options.interactive = on; l.setStyle(segStyle(C.segments[i])); });
   if (on) updateEditCount();
   updatePeek();
 }
@@ -1191,7 +1251,7 @@ function openSegEditor(s, latlng) {
     <button data-f="">Clear mark</button></div>`;
   div.querySelectorAll("button").forEach(btn => btn.onclick = () => {
     if (btn.dataset.f) edits.segments[s.id] = btn.dataset.f; else delete edits.segments[s.id];
-    restyle(si); segLayers[si].setStyle({ weight: segStyle(s).weight + 2 }); saveEdits(); map.closePopup();
+    restyle(si); saveEdits(); map.closePopup();
   });
   L.popup().setLatLng(latlng).setContent(div).openOn(map);
 }
