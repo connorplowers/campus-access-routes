@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Campus Access Routes</title>
+<script>
+  // Light or dark: the person's saved choice, otherwise the device setting.
+  (function () {
+    var t = null; try { t = localStorage.getItem("hwsAccessRoutes.v1.theme"); } catch (e) {}
+    document.documentElement.dataset.theme = (t === "dark" || t === "light") ? t
+      : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  })();
+</script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.css">
 <style>
@@ -19,12 +27,11 @@
     --shadow: 0 6px 24px rgba(20, 16, 40, .18), 0 1px 3px rgba(20, 16, 40, .12);
     --radius: 14px;
   }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #121117; --card: #1c1b23; --soft: #26252f; --text: #eeedf3; --muted: #a9a7b8; --line: #34333f;
-      --accent: #b49be8; --accent-soft: #2f2846; --accent-text: #15131c;
-      --warn-bg: #3a2c12; --warn-text: #f5d39a; --info-bg: #1c2742; --info-text: #bcd0ff;
-    }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #121117; --card: #1c1b23; --soft: #26252f; --text: #eeedf3; --muted: #a9a7b8; --line: #34333f;
+    --accent: #b49be8; --accent-soft: #2f2846; --accent-text: #15131c;
+    --warn-bg: #3a2c12; --warn-text: #f5d39a; --info-bg: #1c2742; --info-text: #bcd0ff;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
@@ -274,7 +281,7 @@
   .bldg-label { display: flex; align-items: center; justify-content: center; pointer-events: none; }
   .bldg-label span { font: 600 11px/1.15 system-ui, -apple-system, sans-serif; color: #3b2a63; text-align: center;
     text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 4px #fff; }
-  @media (prefers-color-scheme: dark) { .bldg-label span { color: #ece6ff; text-shadow: 0 0 2px #000, 0 0 3px #000, 0 0 4px #000; } }
+  :root[data-theme="dark"] .bldg-label span { color: #ece6ff; text-shadow: 0 0 2px #000, 0 0 3px #000, 0 0 4px #000; }
   .leaflet-container { background: var(--bg); }
   .soft-tiles { filter: saturate(.55) brightness(1.04) contrast(.92); }
   .me { position: relative; width: 22px; height: 22px; }
@@ -705,11 +712,12 @@ map.setView(campusCenter, 16);
 window.addEventListener("load", () => { map.invalidateSize(); if (!(places.from && places.to)) showCampus(); });
 // Background map: OpenFreeMap's soft "Positron" style, or "Dark" in dark mode. Free, no account and no API key.
 // If its libraries can't load, fall back to standard OpenStreetMap tiles, toned down.
-const darkMQ = matchMedia("(prefers-color-scheme: dark)");
+const THEME_KEY = STORE_KEY + ".theme";
+const isDark = () => document.documentElement.dataset.theme === "dark";
 const styleUrl = dark => `https://tiles.openfreemap.org/styles/${dark ? "dark" : "positron"}`;
 let baseMap = null;
 if (window.maplibregl && L.maplibreGL) {
-  baseMap = L.maplibreGL({ style: styleUrl(darkMQ.matches), interactive: false,
+  baseMap = L.maplibreGL({ style: styleUrl(isDark()), interactive: false,
     attribution: '<a href="https://openfreemap.org">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/">OpenMapTiles</a> Data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
 } else {
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 20, maxNativeZoom: 19, className: "soft-tiles",
@@ -718,7 +726,7 @@ if (window.maplibregl && L.maplibreGL) {
 // Warm up the light style a little: soft green lawns and parks, a bluer lake, a warmer background.
 function warmUp() {
   const m = baseMap && baseMap.getMaplibreMap();
-  if (!m || darkMQ.matches || !m.getLayer("park")) return;
+  if (!m || isDark() || !m.getLayer("park")) return;
   const set = (id, prop, v) => { if (m.getLayer(id)) m.setPaintProperty(id, prop, v); };
   set("background", "background-color", "#f6f4ee");
   set("park", "fill-color", "#d6eacb");
@@ -766,7 +774,7 @@ function segStyle(s) {
 let BUILDING_STYLE;
 const setBuildingStyle = dark => { BUILDING_STYLE = dark ? { color: "#8f7cc7", weight: 1, fillColor: "#6a55a8", fillOpacity: 0.45 }
                                                          : { color: "#b3a3dc", weight: 1, fillColor: "#d4c8f2", fillOpacity: 0.7 }; };
-setBuildingStyle(darkMQ.matches);
+setBuildingStyle(isDark());
 const buildingLayers = new Map();
 C.buildings.forEach(b => {
   const poly = (b.point ? L.circleMarker(b.center, { ...BUILDING_STYLE, radius: 9, fillOpacity: 0.35, renderer: canvas })
@@ -786,8 +794,18 @@ const labelLayer = L.layerGroup(C.buildings.map(b => L.marker(b.center, { intera
   icon: L.divIcon({ className: "bldg-label", iconSize: [130, 34], iconAnchor: [65, 17], html: `<span>${esc(shortName(b.name))}</span>` }) })));
 const updateLabels = () => { if (map.getZoom() >= 18) labelLayer.addTo(map); else labelLayer.remove(); };
 map.on("zoomend", updateLabels); updateLabels();
-darkMQ.addEventListener("change", e => { baseTiles.setUrl(tileUrl(e.matches)); setBuildingStyle(e.matches); highlightBuildings();
-  if (places.from && places.to) go({ keepView: true }); });
+/* Light / dark switch. A choice made with the button is remembered; otherwise the app follows the device. */
+function setTheme(dark, remember) {
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  if (remember) { try { localStorage.setItem(THEME_KEY, dark ? "dark" : "light"); } catch (e) {} }
+  baseTiles.setUrl(tileUrl(dark)); setBuildingStyle(dark); highlightBuildings();
+  if (places.from && places.to) go({ keepView: true });
+  updateThemeBtn();
+}
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", e => {
+  let saved = null; try { saved = localStorage.getItem(THEME_KEY); } catch (err) {}
+  if (!saved) setTheme(e.matches, false);
+});
 function highlightBuildings() {
   buildingLayers.forEach((poly, id) => {
     const isFrom = places.from && places.from.b && places.from.b.id === id, isTo = places.to && places.to.b && places.to.b.id === id;
@@ -864,6 +882,22 @@ const LocateCtl = L.Control.extend({ options: { position: "topright" }, onAdd() 
   return b;
 } });
 new LocateCtl().addTo(map);
+let themeBtn = null;
+const ThemeCtl = L.Control.extend({ options: { position: "topright" }, onAdd() {
+  themeBtn = L.DomUtil.create("button", "map-ctl");
+  L.DomEvent.disableClickPropagation(themeBtn);
+  themeBtn.onclick = () => setTheme(!isDark(), true);
+  return themeBtn;
+} });
+new ThemeCtl().addTo(map);
+function updateThemeBtn() {
+  if (!themeBtn) return;
+  const dark = isDark();
+  themeBtn.textContent = dark ? "☀️" : "🌙";
+  themeBtn.title = dark ? "Light map" : "Dark map";
+  themeBtn.setAttribute("aria-label", dark ? "Switch to the light map" : "Switch to the dark map");
+}
+updateThemeBtn();
 
 /* ---------- live position ----------
    Location is only requested after the person taps something that needs it (locate, "Your location", Start).
@@ -1159,7 +1193,7 @@ function go({ keepView = false, instant = false } = {}) {
   routeFailed = false;
   const line = r.path.map(n => N[n]);
   L.polyline(line, { color: "#ffffff", weight: 11, opacity: 0.95, renderer: canvas, interactive: false }).addTo(routeLayer);
-  L.polyline(line, { color: darkMQ.matches ? "#b49be8" : colorOf("var(--route)"), weight: 7, renderer: canvas, interactive: false }).addTo(routeLayer);
+  L.polyline(line, { color: isDark() ? "#b49be8" : colorOf("var(--route)"), weight: 7, renderer: canvas, interactive: false }).addTo(routeLayer);
   r.segs.forEach((si, i) => {             // paint problem spots on top of the route
     const c = segCondition(C.segments[si]);
     if (c && c !== "ok") L.polyline([N[r.path[i]], N[r.path[i + 1]]], { color: colorOf(FLAGS[c].color), weight: 7, renderer: canvas, interactive: false }).addTo(routeLayer);
