@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.."
 BBOX="42.849,-76.996,42.871,-76.976"   # south,west,north,east
 Q="[out:json][timeout:90];
 (
- way[\"highway\"~\"^(footway|path|steps|pedestrian|service|living_street|residential|cycleway|track|corridor|elevator|unclassified|tertiary|secondary|primary)$\"]($BBOX);
+ way[\"highway\"~\"^(footway|path|steps|pedestrian|service|living_street|residential|cycleway|track|corridor|elevator|unclassified|tertiary|secondary|primary|trunk)$\"]($BBOX);
  way[\"building\"]($BBOX);
  node[\"entrance\"]($BBOX);
 );

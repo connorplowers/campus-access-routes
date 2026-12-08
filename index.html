@@ -284,6 +284,23 @@
   :root[data-theme="dark"] .bldg-label span { color: #ece6ff; text-shadow: 0 0 2px #000, 0 0 3px #000, 0 0 4px #000; }
   .leaflet-container { background: var(--bg); }
   .soft-tiles { filter: saturate(.55) brightness(1.04) contrast(.92); }
+  .theme-switch { position: relative; width: 74px; height: 38px; padding: 0; border: none; border-radius: 999px; cursor: pointer;
+    background: #dfe9f7; box-shadow: 0 1px 5px rgba(0,0,0,.3); transition: background .2s; margin-bottom: 4px !important; }
+  .theme-switch[aria-checked="true"] { background: #2c2350; }
+  .ts-side { position: absolute; top: 50%; transform: translateY(-50%); font-size: 15px; opacity: .55; }
+  .ts-sun { left: 10px; } .ts-moon { right: 10px; }
+  .ts-knob { position: absolute; top: 4px; left: 4px; width: 30px; height: 30px; border-radius: 50%; background: #fff;
+    box-shadow: 0 1px 4px rgba(0,0,0,.35); display: grid; place-items: center; font-size: 15px; transition: transform .2s ease; }
+  .theme-switch[aria-checked="true"] .ts-knob { transform: translateX(36px); background: #3d3366; }
+  .theme-switch:focus-visible { outline: 3px solid var(--hobart-orange); outline-offset: 2px; }
+  .map-ctl.busy svg { animation: pulse 1s ease-in-out infinite; color: var(--me); }
+  @keyframes pulse { 50% { opacity: .3; } }
+  .notify { position: fixed; z-index: 1003; left: 50%; bottom: 28px; transform: translate(-50%, 20px); max-width: min(420px, calc(100% - 32px));
+    background: #1b1a22; color: #fff; padding: 10px 16px; border-radius: 12px; font-size: 14px; box-shadow: var(--shadow);
+    opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; text-align: center; }
+  .notify.show { opacity: 1; transform: translate(-50%, 0); }
+  @media (max-width: 720px) { .notify { bottom: auto; top: calc(var(--search-h, 200px) + 12px); } }
+  @media (prefers-reduced-motion: reduce) { .ts-knob, .theme-switch, .notify { transition: none; } .map-ctl.busy svg { animation: none; } }
   .me { position: relative; width: 22px; height: 22px; }
   .me-dot { position: absolute; inset: 0; border-radius: 50%; background: var(--me); border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
   .me-arrow { position: absolute; left: 50%; top: 50%; width: 0; height: 0; margin: -26px 0 0 -9px; display: none;
@@ -573,6 +590,7 @@ function segCondition(s) {
 }
 /* Each route type says, for each kind of obstacle, "avoid" (never use), "prefer" (use only if much shorter) or "ok". */
 const FACTOR = { stairs: 8, curb: 4, steep: 3, rough: 2, road: 1.6 };
+const PREFERRED = new Set(C.preferred || []);
 function edgeCost(si, len, opt) {
   const s = C.segments[si], cond = segCondition(s);
   if (cond === "blocked") return Infinity;
@@ -582,7 +600,8 @@ function edgeCost(si, len, opt) {
     if (pref === "avoid") return Infinity;
     if (pref === "prefer") k *= FACTOR[cond];
   }
-  if (ROADS.has(s.kind) && cond !== "ok" && opt.prefs.road === "prefer") k *= FACTOR.road;
+  if (PREFERRED.has(s.name)) k *= 0.55;               // safer streets people prefer (see make_places.py)
+  else if (ROADS.has(s.kind) && cond !== "ok" && opt.prefs.road === "prefer") k *= FACTOR.road;
   return len * k;
 }
 function nearbyNodes(p, radius, minCount = 3) {
@@ -878,24 +897,40 @@ const LocateCtl = L.Control.extend({ options: { position: "topright" }, onAdd() 
   const b = L.DomUtil.create("button", "map-ctl");
   b.innerHTML = "◎"; b.title = "Show my location"; b.setAttribute("aria-label", "Show my location");
   L.DomEvent.disableClickPropagation(b);
-  b.onclick = () => locate(p => map.setView(p, 18));   // also starts the live blue dot
+  b.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  b.onclick = () => {
+    if (b.classList.contains("busy")) return;
+    b.classList.add("busy"); notify("Finding your location…", 15000);
+    geo.once(fix => {
+      b.classList.remove("busy"); showMe(fix); startBgWatch();
+      const away = dist(fix.p, campusCenter);
+      if (away > 2500) notify(`You're about ${fmtDist(away)} from campus. Showing where you are.`);
+      else notify("Showing your location.", 2500);
+      map.setView(fix.p, away > 2500 ? 14 : 18);
+    }, err => { b.classList.remove("busy"); notify(geoErrorText(err), 7000); });
+  };
   return b;
 } });
 new LocateCtl().addTo(map);
+// Light/dark: a sliding on/off switch, at the top of the map buttons.
 let themeBtn = null;
 const ThemeCtl = L.Control.extend({ options: { position: "topright" }, onAdd() {
-  themeBtn = L.DomUtil.create("button", "map-ctl");
+  themeBtn = L.DomUtil.create("button", "theme-switch");
+  themeBtn.setAttribute("role", "switch");
+  themeBtn.setAttribute("aria-label", "Dark map");
+  themeBtn.title = "Light or dark map";
+  themeBtn.innerHTML = '<span class="ts-side ts-sun" aria-hidden="true">☀️</span><span class="ts-side ts-moon" aria-hidden="true">🌙</span><span class="ts-knob" aria-hidden="true"></span>';
   L.DomEvent.disableClickPropagation(themeBtn);
   themeBtn.onclick = () => setTheme(!isDark(), true);
   return themeBtn;
 } });
-new ThemeCtl().addTo(map);
+const themeCtl = new ThemeCtl().addTo(map);
+themeCtl.getContainer().parentNode.prepend(themeCtl.getContainer());
 function updateThemeBtn() {
   if (!themeBtn) return;
   const dark = isDark();
-  themeBtn.textContent = dark ? "☀️" : "🌙";
-  themeBtn.title = dark ? "Light map" : "Dark map";
-  themeBtn.setAttribute("aria-label", dark ? "Switch to the light map" : "Switch to the dark map");
+  themeBtn.setAttribute("aria-checked", dark);
+  themeBtn.querySelector(".ts-knob").textContent = dark ? "🌙" : "☀️";
 }
 updateThemeBtn();
 
@@ -957,6 +992,14 @@ function locate(onFix, onFail) {
            err => { onFail && onFail(); toast(geoErrorText(err)); });
 }
 if (SIM) document.body.insertAdjacentHTML("beforeend", '<div class="sim-tag">Simulated location</div>');
+// A short message floating over the map, so it's seen even when the side panel is closed.
+let notifyTimer = null;
+function notify(msg, ms = 5000) {
+  let el = $("notify");
+  if (!el) { el = document.createElement("div"); el.id = "notify"; el.className = "notify"; el.setAttribute("role", "status"); document.body.appendChild(el); }
+  el.textContent = msg; el.classList.add("show");
+  clearTimeout(notifyTimer); notifyTimer = setTimeout(() => el.classList.remove("show"), ms);
+}
 function toast(msg) { setSheet("open"); showResult(`<div class="notes"><div class="note warn"><span class="n-ic">⚠</span><span>${esc(msg)}</span></div></div>`); }
 
 /* ---------- choosing places ---------- */

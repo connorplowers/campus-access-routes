@@ -47,6 +47,10 @@ to test rerouting.
 - **Routing:** walkways are split into segments at every junction, and the cheapest way through them is found with the
   route type's rules applied. Routes go to user-marked accessible doors when a building has them, otherwise to the
   nearest path.
+- **Preferred streets:** `PREFERRED_STREETS` in `tools/make_places.py` lists streets people choose because they're
+  safer (South Main Street and Seneca Street for walking downtown). Routes favour them, and their separately mapped
+  sidewalks are named after them. South Main Street's sidewalks have gaps in OpenStreetMap, so the street line itself
+  is used to keep the route connected.
 - **Live directions:** each GPS fix is matched to the nearest point on the route. The banner shows the next turn and
   the distance to it, spoken directions announce each turn (mute with 🔊), and the screen is kept awake where the
   browser allows it. Three fixes in a row more than ~25 m from the route trigger a new route from where you are.

@@ -214,5 +214,13 @@
    "lat": 42.85087,
    "lon": -76.983498
   }
+ ],
+ "preferred_streets": [
+  "South Main Street",
+  "Seneca Street"
+ ],
+ "sidewalk_names": [
+  "South Main Street",
+  "Seneca Street"
  ]
 }

@@ -2,7 +2,7 @@
   "version": 0.6,
   "generator": "Overpass API 0.7.62.11 87bfad18",
   "osm3s": {
-    "timestamp_osm_base": "2026-12-08T18:07:56Z",
+    "timestamp_osm_base": "2026-12-08T18:37:18Z",
     "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
   },
   "elements": [
@@ -39,6 +39,37 @@
     "tiger:county": "Ontario, NY",
     "tiger:name_base": "White Springs",
     "tiger:name_type": "Rd",
+    "tiger:reviewed": "no",
+    "tiger:zip_left": "14456",
+    "tiger:zip_right": "14456"
+  }
+},
+{
+  "type": "way",
+  "id": 20123766,
+  "nodes": [
+    3477742548,
+    3477742550,
+    3477742551
+  ],
+  "tags": {
+    "NHS": "yes",
+    "bicycle": "yes",
+    "cycleway:both": "no",
+    "foot": "yes",
+    "highway": "trunk",
+    "lanes": "2",
+    "name": "Seneca Street",
+    "name_1": "State Highway 14",
+    "ref": "NY 14",
+    "shoulder": "no",
+    "sidewalk": "both",
+    "surface": "asphalt",
+    "tiger:cfcc": "A31",
+    "tiger:county": "Ontario, NY",
+    "tiger:name_base": "Seneca",
+    "tiger:name_base_1": "State Highway 14",
+    "tiger:name_type": "St",
     "tiger:reviewed": "no",
     "tiger:zip_left": "14456",
     "tiger:zip_right": "14456"
@@ -564,6 +595,39 @@
     "tiger:name_base": "Madison",
     "tiger:name_type": "St",
     "tiger:reviewed": "no",
+    "tiger:zip_left": "14456",
+    "tiger:zip_right": "14456"
+  }
+},
+{
+  "type": "way",
+  "id": 20124992,
+  "nodes": [
+    212773888,
+    10704261289,
+    3477742559
+  ],
+  "tags": {
+    "NHS": "yes",
+    "bicycle": "yes",
+    "foot": "yes",
+    "hgv": "designated",
+    "hgv:state_network": "yes",
+    "highway": "trunk",
+    "lanes": "2",
+    "name": "Exchange Street",
+    "name_1": "State Highway 14",
+    "ref": "NY 14",
+    "shoulder": "no",
+    "sidewalk": "both",
+    "sidewalk:both:surface": "concrete",
+    "source:hgv:state_network": "NYSDOT https://www.dot.ny.gov/divisions/operating/oom/transportation-systems/repository/2010%20trk%20access%20bk.pdf",
+    "surface": "asphalt",
+    "tiger:cfcc": "A31",
+    "tiger:county": "Ontario, NY",
+    "tiger:name_base": "Exchange",
+    "tiger:name_base_1": "State Highway 14",
+    "tiger:name_type": "St",
     "tiger:zip_left": "14456",
     "tiger:zip_right": "14456"
   }
@@ -1106,6 +1170,94 @@
     "tiger:name_base": "Worthington",
     "tiger:name_type": "St",
     "tiger:reviewed": "no",
+    "tiger:zip_left": "14456",
+    "tiger:zip_right": "14456"
+  }
+},
+{
+  "type": "way",
+  "id": 20126811,
+  "nodes": [
+    212809044,
+    212809046,
+    212809048
+  ],
+  "tags": {
+    "NHS": "yes",
+    "bicycle": "yes",
+    "cycleway:both": "no",
+    "foot": "yes",
+    "highway": "trunk",
+    "lanes": "2",
+    "name": "South Main Street",
+    "name_1": "State Highway 14",
+    "rcn_ref": "14",
+    "ref": "NY 14",
+    "shoulder": "no",
+    "surface": "asphalt",
+    "tiger:cfcc": "A31",
+    "tiger:county": "Ontario, NY",
+    "tiger:name_base": "Main",
+    "tiger:name_base_1": "State Highway 14",
+    "tiger:name_direction_prefix": "S",
+    "tiger:name_type": "St",
+    "tiger:zip_left": "14456",
+    "tiger:zip_right": "14456"
+  }
+},
+{
+  "type": "way",
+  "id": 20126817,
+  "nodes": [
+    212809088,
+    8107252994,
+    8107253001,
+    212809089,
+    10043022779,
+    10665270786,
+    10665270787,
+    10665270788,
+    10665284130,
+    10665284129,
+    10665244299,
+    212809094,
+    10665038773,
+    10040325684,
+    10040325686,
+    10665270785,
+    10665515188,
+    212809098,
+    10040325688,
+    212809101,
+    212809104,
+    10665438319,
+    10040101312,
+    10665438268,
+    10665270772,
+    10040456321,
+    10665438273,
+    212804977
+  ],
+  "tags": {
+    "NHS": "yes",
+    "bicycle": "yes",
+    "foot": "yes",
+    "hgv": "designated",
+    "hgv:state_network": "yes",
+    "highway": "trunk",
+    "lanes": "2",
+    "name": "South Main Street",
+    "name_1": "State Highway 14",
+    "rcn_ref": "14",
+    "ref": "NY 14",
+    "source:hgv:state_network": "NYSDOT https://www.dot.ny.gov/divisions/operating/oom/transportation-systems/repository/2010%20trk%20access%20bk.pdf",
+    "surface": "asphalt",
+    "tiger:cfcc": "A21",
+    "tiger:county": "Ontario, NY",
+    "tiger:name_base": "Main",
+    "tiger:name_base_1": "State Highway 14",
+    "tiger:name_direction_prefix": "S",
+    "tiger:name_type": "St",
     "tiger:zip_left": "14456",
     "tiger:zip_right": "14456"
   }
@@ -1916,6 +2068,51 @@
 },
 {
   "type": "way",
+  "id": 20128634,
+  "nodes": [
+    212829867,
+    14027787784,
+    8105971307,
+    10048195415,
+    10048182292,
+    212818204,
+    212814382,
+    212829869,
+    3572861224,
+    212796085,
+    212810955,
+    10037911617,
+    212786868,
+    14027788086,
+    212790791
+  ],
+  "tags": {
+    "NHS": "yes",
+    "bicycle": "yes",
+    "foot": "yes",
+    "hgv": "designated",
+    "hgv:state_network": "yes",
+    "highway": "trunk",
+    "lanes": "4",
+    "maxspeed": "35 mph",
+    "name": "Hamilton Street",
+    "ref": "US 20;NY 5",
+    "sidewalk:both": "yes",
+    "source:hgv:state_network": "NYSDOT https://www.dot.ny.gov/divisions/operating/oom/transportation-systems/repository/2010%20trk%20access%20bk.pdf",
+    "surface": "asphalt",
+    "tiger:cfcc": "A21",
+    "tiger:county": "Ontario, NY",
+    "tiger:name_base": "Hamilton",
+    "tiger:name_base_1": "State Highway 5",
+    "tiger:name_base_2": "United States Highway 20",
+    "tiger:name_type": "St",
+    "tiger:reviewed": "no",
+    "tiger:zip_left": "14456",
+    "tiger:zip_right": "14456"
+  }
+},
+{
+  "type": "way",
   "id": 20128676,
   "nodes": [
     1287152096,
@@ -1935,6 +2132,41 @@
     "tiger:name_base": "Genesee Park",
     "tiger:name_type": "Pl",
     "tiger:reviewed": "no",
+    "tiger:zip_left": "14456",
+    "tiger:zip_right": "14456"
+  }
+},
+{
+  "type": "way",
+  "id": 20128764,
+  "nodes": [
+    212831324,
+    10040128838,
+    10040473745,
+    665366452,
+    665366456,
+    5282969397
+  ],
+  "tags": {
+    "NHS": "yes",
+    "bicycle": "yes",
+    "foot": "yes",
+    "hgv": "designated",
+    "hgv:state_network": "yes",
+    "highway": "trunk",
+    "lanes": "2",
+    "maxspeed": "35 mph",
+    "name": "Lake Front Drive",
+    "oneway": "yes",
+    "ref": "US 20;NY 5;NY 14 Truck",
+    "source:hgv:state_network": "NYSDOT https://www.dot.ny.gov/divisions/operating/oom/transportation-systems/repository/2010%20trk%20access%20bk.pdf",
+    "surface": "asphalt",
+    "tiger:cfcc": "A21:A25",
+    "tiger:county": "Ontario, NY",
+    "tiger:name_base": "Hamilton:Lake Front",
+    "tiger:name_base_1": "State Highway 5:United States Highway 20",
+    "tiger:name_base_2": "State Highway 5:United States Highway 20",
+    "tiger:name_type": "Dr:St",
     "tiger:zip_left": "14456",
     "tiger:zip_right": "14456"
   }
@@ -2098,6 +2330,232 @@
     "tiger:name_base": "Washington",
     "tiger:name_type": "St",
     "tiger:reviewed": "no",
+    "tiger:zip_left": "14456",
+    "tiger:zip_right": "14456"
+  }
+},
+{
+  "type": "way",
+  "id": 20168835,
+  "nodes": [
+    213281580,
+    213281582,
+    6611209829,
+    213281584,
+    213281586,
+    213281587,
+    213281590,
+    213281593,
+    213281595,
+    213281597,
+    213281599,
+    213281603,
+    802449479,
+    12836411525,
+    802449599
+  ],
+  "tags": {
+    "NHS": "yes",
+    "bicycle": "yes",
+    "foot": "yes",
+    "hgv": "designated",
+    "hgv:state_network": "yes",
+    "highway": "trunk",
+    "lanes": "1",
+    "maxspeed": "45 mph",
+    "name": "Lake Front Drive",
+    "oneway": "yes",
+    "ref": "US 20;NY 5;NY 14 Truck",
+    "source:hgv:state_network": "NYSDOT https://www.dot.ny.gov/divisions/operating/oom/transportation-systems/repository/2010%20trk%20access%20bk.pdf",
+    "surface": "asphalt",
+    "tiger:cfcc": "A25",
+    "tiger:county": "Seneca, NY",
+    "tiger:name_base": "United States Highway 20"
+  }
+},
+{
+  "type": "way",
+  "id": 44721381,
+  "nodes": [
+    212815276,
+    8750351002,
+    8750351001,
+    8750351000,
+    8750350999,
+    212831324
+  ],
+  "tags": {
+    "NHS": "yes",
+    "bicycle": "yes",
+    "bridge": "yes",
+    "foot": "yes",
+    "hgv": "designated",
+    "hgv:state_network": "yes",
+    "highway": "trunk",
+    "lanes": "1",
+    "layer": "1",
+    "maxspeed": "35 mph",
+    "name": "Lake Front Drive",
+    "oneway": "yes",
+    "ref": "US 20;NY 5;NY 14 Truck",
+    "source:hgv:state_network": "NYSDOT https://www.dot.ny.gov/divisions/operating/oom/transportation-systems/repository/2010%20trk%20access%20bk.pdf",
+    "surface": "asphalt",
+    "tiger:cfcc": "A25",
+    "tiger:county": "Ontario, NY",
+    "tiger:name_base": "Lake Front",
+    "tiger:name_base_1": "United States Highway 20",
+    "tiger:name_base_2": "State Highway 5",
+    "tiger:name_type": "Dr",
+    "tiger:zip_left": "14456",
+    "tiger:zip_right": "14456"
+  }
+},
+{
+  "type": "way",
+  "id": 44721382,
+  "nodes": [
+    212815341,
+    12209366606,
+    12209366605,
+    12209366604,
+    12209366603,
+    12209366602,
+    12209366601,
+    12209350600,
+    12209350599,
+    12209350598,
+    12209350597,
+    12209350596,
+    12209350595,
+    12209350594,
+    12209350593,
+    12209350592,
+    12209350591,
+    12209350590,
+    12209350589,
+    12836411524,
+    802450379,
+    212815311,
+    212815309,
+    212815296,
+    212815293,
+    212815291,
+    212815289,
+    212815287,
+    212815285,
+    212815282,
+    212815279,
+    212815276
+  ],
+  "tags": {
+    "NHS": "yes",
+    "bicycle": "yes",
+    "cycleway:right": "track",
+    "foot": "yes",
+    "hgv": "designated",
+    "hgv:state_network": "yes",
+    "highway": "trunk",
+    "lanes": "1",
+    "maxspeed": "45 mph",
+    "name": "Lake Front Drive",
+    "oneway": "yes",
+    "ref": "US 20;NY 5;NY 14 Truck",
+    "source:hgv:state_network": "NYSDOT https://www.dot.ny.gov/divisions/operating/oom/transportation-systems/repository/2010%20trk%20access%20bk.pdf",
+    "surface": "asphalt",
+    "tiger:cfcc": "A25",
+    "tiger:county": "Ontario, NY",
+    "tiger:name_base": "Lake Front",
+    "tiger:name_base_1": "United States Highway 20",
+    "tiger:name_base_2": "State Highway 5",
+    "tiger:name_type": "Dr",
+    "tiger:zip_left": "14456",
+    "tiger:zip_right": "14456"
+  }
+},
+{
+  "type": "way",
+  "id": 44721383,
+  "nodes": [
+    567379498,
+    5282969401
+  ],
+  "tags": {
+    "NHS": "yes",
+    "bicycle": "yes",
+    "foot": "yes",
+    "hgv": "designated",
+    "hgv:state_network": "yes",
+    "highway": "trunk",
+    "lanes": "2",
+    "name": "Hamilton Street",
+    "oneway": "yes",
+    "ref": "US 20;NY 5",
+    "source:hgv:state_network": "NYSDOT https://www.dot.ny.gov/divisions/operating/oom/transportation-systems/repository/2010%20trk%20access%20bk.pdf",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 52285575,
+  "nodes": [
+    212809109,
+    212781447
+  ],
+  "tags": {
+    "NHS": "yes",
+    "bicycle": "yes",
+    "foot": "yes",
+    "hgv": "designated",
+    "hgv:state_network": "yes",
+    "highway": "trunk",
+    "lanes": "2",
+    "name": "South Main Street",
+    "name_1": "State Highway 14",
+    "rcn_ref": "14",
+    "ref": "NY 14",
+    "shoulder": "no",
+    "sidewalk": "both",
+    "source:hgv:state_network": "NYSDOT https://www.dot.ny.gov/divisions/operating/oom/transportation-systems/repository/2010%20trk%20access%20bk.pdf",
+    "surface": "asphalt",
+    "tiger:cfcc": "A21",
+    "tiger:county": "Ontario, NY",
+    "tiger:name_base": "Main",
+    "tiger:name_base_1": "State Highway 14",
+    "tiger:name_direction_prefix": "S",
+    "tiger:name_type": "St",
+    "tiger:zip_left": "14456",
+    "tiger:zip_right": "14456"
+  }
+},
+{
+  "type": "way",
+  "id": 52285576,
+  "nodes": [
+    567379500,
+    212809109
+  ],
+  "tags": {
+    "NHS": "yes",
+    "bicycle": "yes",
+    "bridge": "yes",
+    "foot": "yes",
+    "hgv": "designated",
+    "hgv:state_network": "yes",
+    "highway": "trunk",
+    "lanes": "2",
+    "layer": "1",
+    "name": "South Main Street",
+    "name_1": "State Highway 14",
+    "rcn_ref": "14",
+    "ref": "NY 14",
+    "source:hgv:state_network": "NYSDOT https://www.dot.ny.gov/divisions/operating/oom/transportation-systems/repository/2010%20trk%20access%20bk.pdf",
+    "surface": "asphalt",
+    "tiger:cfcc": "A21",
+    "tiger:county": "Ontario, NY",
+    "tiger:name_base": "Main",
+    "tiger:name_base_1": "State Highway 14",
+    "tiger:name_direction_prefix": "S",
+    "tiger:name_type": "St",
     "tiger:zip_left": "14456",
     "tiger:zip_right": "14456"
   }
@@ -2643,6 +3101,100 @@
 },
 {
   "type": "way",
+  "id": 68169336,
+  "nodes": [
+    567379499,
+    665366458,
+    665366460,
+    10040473746,
+    10040128836,
+    10040128837,
+    665366463
+  ],
+  "tags": {
+    "NHS": "yes",
+    "bicycle": "yes",
+    "foot": "yes",
+    "hgv": "designated",
+    "hgv:state_network": "yes",
+    "highway": "trunk",
+    "lanes": "2",
+    "maxspeed": "35 mph",
+    "name": "Lake Front Drive",
+    "oneway": "yes",
+    "ref": "US 20;NY 5;NY 14 Truck",
+    "source:hgv:state_network": "NYSDOT https://www.dot.ny.gov/divisions/operating/oom/transportation-systems/repository/2010%20trk%20access%20bk.pdf",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 68169337,
+  "nodes": [
+    212815341,
+    212815344,
+    212815348,
+    212815351,
+    6304442455,
+    212815353,
+    6304442456,
+    212815355,
+    212815358,
+    212815361,
+    212815373
+  ],
+  "tags": {
+    "NHS": "yes",
+    "bicycle": "yes",
+    "foot": "yes",
+    "hgv": "designated",
+    "hgv:state_network": "yes",
+    "highway": "trunk",
+    "lanes": "2",
+    "maxspeed": "45 mph",
+    "name": "Lake Front Drive",
+    "ref": "US 20;NY 5",
+    "source:hgv:state_network": "NYSDOT https://www.dot.ny.gov/divisions/operating/oom/transportation-systems/repository/2010%20trk%20access%20bk.pdf",
+    "surface": "asphalt",
+    "tiger:cfcc": "A25",
+    "tiger:county": "Ontario, NY",
+    "tiger:name_base": "United States Highway 20",
+    "tiger:name_base_1": "State Highway 5",
+    "tiger:reviewed": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 68169339,
+  "nodes": [
+    212781434,
+    567379498
+  ],
+  "tags": {
+    "NHS": "yes",
+    "bicycle": "yes",
+    "foot": "yes",
+    "hgv": "designated",
+    "hgv:state_network": "yes",
+    "highway": "trunk",
+    "lanes": "2",
+    "name": "Hamilton Street",
+    "oneway": "yes",
+    "ref": "US 20;NY 5",
+    "source:hgv:state_network": "NYSDOT https://www.dot.ny.gov/divisions/operating/oom/transportation-systems/repository/2010%20trk%20access%20bk.pdf",
+    "surface": "asphalt",
+    "tiger:cfcc": "A21:A25",
+    "tiger:county": "Ontario, NY",
+    "tiger:name_base": "Hamilton:Lake Front",
+    "tiger:name_base_1": "State Highway 5:United States Highway 20",
+    "tiger:name_base_2": "State Highway 5:United States Highway 20",
+    "tiger:name_type": "Dr:St",
+    "tiger:zip_left": "14456",
+    "tiger:zip_right": "14456"
+  }
+},
+{
+  "type": "way",
   "id": 68169341,
   "nodes": [
     212818510,
@@ -2854,6 +3406,47 @@
 },
 {
   "type": "way",
+  "id": 139282970,
+  "nodes": [
+    212781447,
+    10762110110,
+    8099826166,
+    212809113,
+    10043567821,
+    212809117,
+    212789033,
+    12140308017,
+    212776459,
+    10704908269,
+    8110198131,
+    212809044
+  ],
+  "tags": {
+    "NHS": "yes",
+    "bicycle": "yes",
+    "foot": "yes",
+    "highway": "trunk",
+    "lanes": "2",
+    "maxspeed": "30 mph",
+    "maxspeed:type": "sign",
+    "name": "South Main Street",
+    "name_1": "State Highway 14",
+    "rcn_ref": "14",
+    "ref": "NY 14",
+    "shoulder": "no",
+    "surface": "asphalt",
+    "tiger:cfcc": "A21",
+    "tiger:county": "Ontario, NY",
+    "tiger:name_base": "Main",
+    "tiger:name_base_1": "State Highway 14",
+    "tiger:name_direction_prefix": "S",
+    "tiger:name_type": "St",
+    "tiger:zip_left": "14456",
+    "tiger:zip_right": "14456"
+  }
+},
+{
+  "type": "way",
   "id": 139780310,
   "nodes": [
     4944970850,
@@ -2937,6 +3530,46 @@
   "tags": {
     "highway": "residential",
     "name": "Jay Street Extension"
+  }
+},
+{
+  "type": "way",
+  "id": 236760921,
+  "nodes": [
+    2447397445,
+    212788470,
+    212788472,
+    8099219934,
+    10735446423,
+    1287055361,
+    8099219924,
+    1287055442,
+    1287055548,
+    10735440421,
+    212788475,
+    212788479,
+    212788481
+  ],
+  "tags": {
+    "NHS": "yes",
+    "bicycle": "yes",
+    "foot": "yes",
+    "hgv": "designated",
+    "hgv:state_network": "yes",
+    "highway": "trunk",
+    "maxspeed": "30 mph",
+    "name": "Lochland Road",
+    "name_1": "State Highway 14",
+    "rcn_ref": "14",
+    "ref": "NY 14",
+    "source:hgv:state_network": "NYSDOT https://www.dot.ny.gov/divisions/operating/oom/transportation-systems/repository/2010%20trk%20access%20bk.pdf",
+    "tiger:cfcc": "A21",
+    "tiger:county": "Ontario, NY",
+    "tiger:name_base": "Lochland",
+    "tiger:name_base_1": "State Highway 14",
+    "tiger:name_type": "Rd",
+    "tiger:zip_left": "14456",
+    "tiger:zip_right": "14456"
   }
 },
 {
@@ -3170,6 +3803,183 @@
 },
 {
   "type": "way",
+  "id": 340538518,
+  "nodes": [
+    3477742564,
+    212787129,
+    212797130,
+    10665883565,
+    212787137,
+    212773795,
+    212780678,
+    212787139,
+    212786541,
+    212787143,
+    12615540903,
+    3477742568
+  ],
+  "tags": {
+    "NHS": "yes",
+    "bicycle": "yes",
+    "foot": "yes",
+    "hgv": "designated",
+    "hgv:state_network": "yes",
+    "highway": "trunk",
+    "lanes": "2",
+    "maxspeed": "30 mph",
+    "maxspeed:type": "sign",
+    "name": "Exchange Street",
+    "name_1": "State Highway 14",
+    "ref": "NY 14",
+    "source:hgv:state_network": "NYSDOT https://www.dot.ny.gov/divisions/operating/oom/transportation-systems/repository/2010%20trk%20access%20bk.pdf",
+    "surface": "asphalt",
+    "tiger:cfcc": "A31",
+    "tiger:county": "Ontario, NY",
+    "tiger:name_base": "Exchange",
+    "tiger:name_base_1": "State Highway 14",
+    "tiger:name_type": "St",
+    "tiger:zip_left": "14456",
+    "tiger:zip_right": "14456"
+  }
+},
+{
+  "type": "way",
+  "id": 340538519,
+  "nodes": [
+    3477742559,
+    212781690
+  ],
+  "tags": {
+    "NHS": "yes",
+    "bicycle": "yes",
+    "cycleway:both": "no",
+    "foot": "yes",
+    "hgv": "designated",
+    "hgv:state_network": "yes",
+    "highway": "trunk",
+    "lanes": "3",
+    "lanes:backward": "1",
+    "lanes:forward": "2",
+    "name": "Exchange Street",
+    "name_1": "State Highway 14",
+    "ref": "NY 14",
+    "shoulder": "no",
+    "sidewalk": "both",
+    "source:hgv:state_network": "NYSDOT https://www.dot.ny.gov/divisions/operating/oom/transportation-systems/repository/2010%20trk%20access%20bk.pdf",
+    "surface": "asphalt",
+    "tiger:cfcc": "A31",
+    "tiger:county": "Ontario, NY",
+    "tiger:name_base": "Exchange",
+    "tiger:name_base_1": "State Highway 14",
+    "tiger:name_type": "St",
+    "tiger:zip_left": "14456",
+    "tiger:zip_right": "14456",
+    "turn:lanes:forward": "left|"
+  }
+},
+{
+  "type": "way",
+  "id": 340538521,
+  "nodes": [
+    212779371,
+    212787126,
+    3477742564
+  ],
+  "tags": {
+    "NHS": "yes",
+    "bicycle": "yes",
+    "foot": "yes",
+    "hgv": "designated",
+    "hgv:state_network": "yes",
+    "highway": "trunk",
+    "lanes": "3",
+    "lanes:forward": "1",
+    "name": "Exchange Street",
+    "name_1": "State Highway 14",
+    "ref": "NY 14",
+    "source:hgv:state_network": "NYSDOT https://www.dot.ny.gov/divisions/operating/oom/transportation-systems/repository/2010%20trk%20access%20bk.pdf",
+    "surface": "asphalt",
+    "tiger:cfcc": "A31",
+    "tiger:county": "Ontario, NY",
+    "tiger:name_base": "Exchange",
+    "tiger:name_base_1": "State Highway 14",
+    "tiger:name_type": "St",
+    "tiger:zip_left": "14456",
+    "tiger:zip_right": "14456",
+    "turn:lanes:backward": "left|"
+  }
+},
+{
+  "type": "way",
+  "id": 340538522,
+  "nodes": [
+    212781690,
+    13389189283,
+    212787118,
+    3477742560
+  ],
+  "tags": {
+    "NHS": "yes",
+    "bicycle": "yes",
+    "foot": "yes",
+    "hgv": "designated",
+    "hgv:state_network": "yes",
+    "highway": "trunk",
+    "lanes": "3",
+    "lanes:forward": "1",
+    "name": "Exchange Street",
+    "name_1": "State Highway 14",
+    "ref": "NY 14",
+    "shoulder": "no",
+    "sidewalk": "both",
+    "source:hgv:state_network": "NYSDOT https://www.dot.ny.gov/divisions/operating/oom/transportation-systems/repository/2010%20trk%20access%20bk.pdf",
+    "surface": "asphalt",
+    "tiger:cfcc": "A31",
+    "tiger:county": "Ontario, NY",
+    "tiger:name_base": "Exchange",
+    "tiger:name_base_1": "State Highway 14",
+    "tiger:name_type": "St",
+    "tiger:zip_left": "14456",
+    "tiger:zip_right": "14456",
+    "turn:lanes:backward": "left|"
+  }
+},
+{
+  "type": "way",
+  "id": 340538523,
+  "nodes": [
+    212779608,
+    10722287479,
+    212787121,
+    212787123,
+    665366562,
+    212779371
+  ],
+  "tags": {
+    "NHS": "yes",
+    "bicycle": "yes",
+    "cycleway:both": "no",
+    "foot": "yes",
+    "hgv": "designated",
+    "hgv:state_network": "yes",
+    "highway": "trunk",
+    "lanes": "2",
+    "name": "Exchange Street",
+    "name_1": "State Highway 14",
+    "ref": "NY 14",
+    "source:hgv:state_network": "NYSDOT https://www.dot.ny.gov/divisions/operating/oom/transportation-systems/repository/2010%20trk%20access%20bk.pdf",
+    "surface": "asphalt",
+    "tiger:cfcc": "A31",
+    "tiger:county": "Ontario, NY",
+    "tiger:name_base": "Exchange",
+    "tiger:name_base_1": "State Highway 14",
+    "tiger:name_type": "St",
+    "tiger:zip_left": "14456",
+    "tiger:zip_right": "14456"
+  }
+},
+{
+  "type": "way",
   "id": 340538524,
   "nodes": [
     3477742562,
@@ -3219,6 +4029,268 @@
     "tiger:zip_left": "14456",
     "tiger:zip_right": "14456",
     "turn:lanes:forward": "left|right"
+  }
+},
+{
+  "type": "way",
+  "id": 340538533,
+  "nodes": [
+    212773892,
+    3477742554,
+    3477742555
+  ],
+  "tags": {
+    "NHS": "yes",
+    "bicycle": "yes",
+    "cycleway:both": "no",
+    "foot": "yes",
+    "highway": "trunk",
+    "lanes": "3",
+    "lanes:forward": "1",
+    "name": "Seneca Street",
+    "name_1": "State Highway 14",
+    "ref": "NY 14",
+    "shoulder": "no",
+    "sidewalk": "both",
+    "surface": "asphalt",
+    "tiger:cfcc": "A31",
+    "tiger:county": "Ontario, NY",
+    "tiger:name_base": "Seneca",
+    "tiger:name_base_1": "State Highway 14",
+    "tiger:name_type": "St",
+    "tiger:reviewed": "no",
+    "tiger:zip_left": "14456",
+    "tiger:zip_right": "14456",
+    "turn:lanes:backward": "|right"
+  }
+},
+{
+  "type": "way",
+  "id": 340538534,
+  "nodes": [
+    3477742553,
+    3477742549,
+    212773899
+  ],
+  "tags": {
+    "NHS": "yes",
+    "bicycle": "yes",
+    "cycleway:both": "no",
+    "foot": "yes",
+    "highway": "trunk",
+    "lanes": "3",
+    "lanes:backward": "1",
+    "lanes:forward": "2",
+    "name": "Seneca Street",
+    "name_1": "State Highway 14",
+    "ref": "NY 14",
+    "surface": "asphalt",
+    "tiger:cfcc": "A31",
+    "tiger:county": "Ontario, NY",
+    "tiger:name_base": "Seneca",
+    "tiger:name_base_1": "State Highway 14",
+    "tiger:name_type": "St",
+    "tiger:reviewed": "no",
+    "tiger:zip_left": "14456",
+    "tiger:zip_right": "14456",
+    "turn:lanes:forward": "left|"
+  }
+},
+{
+  "type": "way",
+  "id": 340538535,
+  "nodes": [
+    3477742551,
+    9024061319,
+    212773892
+  ],
+  "tags": {
+    "NHS": "yes",
+    "alt_name": "State Highway 14",
+    "bicycle": "yes",
+    "cycleway:both": "no",
+    "foot": "yes",
+    "highway": "trunk",
+    "lanes": "3",
+    "lanes:backward": "1",
+    "lanes:forward": "2",
+    "name": "Seneca Street",
+    "ref": "NY 14",
+    "surface": "asphalt",
+    "tiger:cfcc": "A31",
+    "tiger:county": "Ontario, NY",
+    "tiger:name_base": "Seneca",
+    "tiger:name_base_1": "State Highway 14",
+    "tiger:name_type": "St",
+    "tiger:reviewed": "no",
+    "tiger:zip_left": "14456",
+    "tiger:zip_right": "14456",
+    "turn:lanes:forward": "left;through|"
+  }
+},
+{
+  "type": "way",
+  "id": 340538537,
+  "nodes": [
+    3477742555,
+    4941360760,
+    3477742556,
+    212773896,
+    3477742553
+  ],
+  "tags": {
+    "NHS": "yes",
+    "bicycle": "yes",
+    "cycleway:both": "no",
+    "foot": "yes",
+    "highway": "trunk",
+    "lanes": "2",
+    "name": "Seneca Street",
+    "name_1": "State Highway 14",
+    "ref": "NY 14",
+    "surface": "asphalt",
+    "tiger:cfcc": "A31",
+    "tiger:county": "Ontario, NY",
+    "tiger:name_base": "Seneca",
+    "tiger:name_base_1": "State Highway 14",
+    "tiger:name_type": "St",
+    "tiger:reviewed": "no",
+    "tiger:zip_left": "14456",
+    "tiger:zip_right": "14456"
+  }
+},
+{
+  "type": "way",
+  "id": 340538556,
+  "nodes": [
+    212809048,
+    212773899
+  ],
+  "tags": {
+    "NHS": "yes",
+    "bicycle": "yes",
+    "cycleway:both": "no",
+    "foot": "yes",
+    "highway": "trunk",
+    "lanes": "3",
+    "lanes:backward": "1",
+    "lanes:forward": "2",
+    "name": "South Main Street",
+    "name_1": "State Highway 14",
+    "rcn_ref": "14",
+    "ref": "NY 14",
+    "shoulder": "no",
+    "surface": "asphalt",
+    "tiger:cfcc": "A31",
+    "tiger:county": "Ontario, NY",
+    "tiger:name_base": "Main",
+    "tiger:name_base_1": "State Highway 14",
+    "tiger:name_direction_prefix": "S",
+    "tiger:name_type": "St",
+    "tiger:zip_left": "14456",
+    "tiger:zip_right": "14456",
+    "turn:lanes:forward": "through|right"
+  }
+},
+{
+  "type": "way",
+  "id": 340538560,
+  "nodes": [
+    802449599,
+    6611209827,
+    6611209819,
+    6434219586,
+    212781681
+  ],
+  "tags": {
+    "NHS": "yes",
+    "bicycle": "yes",
+    "foot": "yes",
+    "hgv": "designated",
+    "hgv:state_network": "yes",
+    "highway": "trunk",
+    "lanes": "1",
+    "lanes:backward": "2",
+    "maxspeed": "45 mph",
+    "name": "Lake Front Drive",
+    "oneway": "yes",
+    "ref": "US 20;NY 5;NY 14 Truck",
+    "source:hgv:state_network": "NYSDOT https://www.dot.ny.gov/divisions/operating/oom/transportation-systems/repository/2010%20trk%20access%20bk.pdf",
+    "surface": "asphalt",
+    "tiger:cfcc": "A25",
+    "tiger:county": "Ontario, NY",
+    "tiger:name_base": "United States Highway 20",
+    "tiger:name_base_1": "State Highway 5",
+    "tiger:reviewed": "no",
+    "turn:lanes:forward": "left||"
+  }
+},
+{
+  "type": "way",
+  "id": 340538561,
+  "nodes": [
+    212781681,
+    6434219083,
+    10704994287,
+    10704994286,
+    212815323,
+    10722210274,
+    10722210273,
+    3477742561
+  ],
+  "tags": {
+    "NHS": "yes",
+    "bicycle": "yes",
+    "foot": "yes",
+    "hgv": "designated",
+    "hgv:state_network": "yes",
+    "highway": "trunk",
+    "lanes": "1",
+    "lanes:backward": "4",
+    "maxspeed": "45 mph",
+    "name": "Lake Front Drive",
+    "oneway": "yes",
+    "ref": "US 20;NY 5;NY 14 Truck",
+    "source:hgv:state_network": "NYSDOT https://www.dot.ny.gov/divisions/operating/oom/transportation-systems/repository/2010%20trk%20access%20bk.pdf",
+    "surface": "asphalt",
+    "tiger:cfcc": "A25",
+    "tiger:county": "Ontario, NY",
+    "tiger:name_base": "United States Highway 20",
+    "tiger:name_base_1": "State Highway 5",
+    "tiger:reviewed": "no",
+    "turn:lanes:backward": "left|||right"
+  }
+},
+{
+  "type": "way",
+  "id": 340538562,
+  "nodes": [
+    3477742561,
+    10722210272,
+    212815326,
+    212815328,
+    212815332,
+    212779357
+  ],
+  "tags": {
+    "NHS": "yes",
+    "bicycle": "yes",
+    "foot": "yes",
+    "hgv": "designated",
+    "hgv:state_network": "yes",
+    "highway": "trunk",
+    "lanes": "1",
+    "maxspeed": "45 mph",
+    "name": "Lake Front Drive",
+    "oneway": "yes",
+    "ref": "US 20;NY 5;NY 14 Truck",
+    "source:hgv:state_network": "NYSDOT https://www.dot.ny.gov/divisions/operating/oom/transportation-systems/repository/2010%20trk%20access%20bk.pdf",
+    "surface": "asphalt",
+    "tiger:cfcc": "A25",
+    "tiger:county": "Ontario, NY",
+    "tiger:name_base": "United States Highway 20",
+    "tiger:name_base_1": "State Highway 5",
+    "tiger:reviewed": "no"
   }
 },
 {
@@ -6970,6 +8042,38 @@
     "tiger:cfcc": "A41",
     "tiger:county": "Ontario, NY",
     "tiger:name_base": "Pulteney",
+    "tiger:name_type": "St",
+    "tiger:reviewed": "no",
+    "tiger:zip_left": "14456",
+    "tiger:zip_right": "14456"
+  }
+},
+{
+  "type": "way",
+  "id": 546701155,
+  "nodes": [
+    212790791,
+    14027788084,
+    567379498
+  ],
+  "tags": {
+    "NHS": "yes",
+    "bicycle": "yes",
+    "foot": "yes",
+    "hgv": "designated",
+    "hgv:state_network": "yes",
+    "highway": "trunk",
+    "lanes": "4",
+    "maxspeed": "35 mph",
+    "name": "Hamilton Street",
+    "ref": "US 20;NY 5",
+    "source:hgv:state_network": "NYSDOT https://www.dot.ny.gov/divisions/operating/oom/transportation-systems/repository/2010%20trk%20access%20bk.pdf",
+    "surface": "asphalt",
+    "tiger:cfcc": "A21",
+    "tiger:county": "Ontario, NY",
+    "tiger:name_base": "Hamilton",
+    "tiger:name_base_1": "State Highway 5",
+    "tiger:name_base_2": "United States Highway 20",
     "tiger:name_type": "St",
     "tiger:reviewed": "no",
     "tiger:zip_left": "14456",
@@ -10982,6 +12086,35 @@
   "tags": {
     "footway": "sidewalk",
     "highway": "footway"
+  }
+},
+{
+  "type": "way",
+  "id": 704091660,
+  "nodes": [
+    665366463,
+    8750350995,
+    8750350996,
+    8750350998,
+    8750350997,
+    213281580
+  ],
+  "tags": {
+    "NHS": "yes",
+    "bicycle": "yes",
+    "bridge": "yes",
+    "foot": "yes",
+    "hgv": "designated",
+    "hgv:state_network": "yes",
+    "highway": "trunk",
+    "lanes": "1",
+    "layer": "1",
+    "maxspeed": "35 mph",
+    "name": "Lake Front Drive",
+    "oneway": "yes",
+    "ref": "US 20;NY 5;NY 14 Truck",
+    "source:hgv:state_network": "NYSDOT https://www.dot.ny.gov/divisions/operating/oom/transportation-systems/repository/2010%20trk%20access%20bk.pdf",
+    "surface": "asphalt"
   }
 },
 {
@@ -41660,6 +42793,38 @@
 },
 {
   "type": "way",
+  "id": 961147168,
+  "nodes": [
+    3477742560,
+    6434219598,
+    212765993,
+    212779608
+  ],
+  "tags": {
+    "NHS": "yes",
+    "bicycle": "yes",
+    "cycleway:both": "no",
+    "foot": "yes",
+    "hgv": "designated",
+    "hgv:state_network": "yes",
+    "highway": "trunk",
+    "lanes": "2",
+    "name": "Exchange Street",
+    "name_1": "State Highway 14",
+    "ref": "NY 14",
+    "source:hgv:state_network": "NYSDOT https://www.dot.ny.gov/divisions/operating/oom/transportation-systems/repository/2010%20trk%20access%20bk.pdf",
+    "surface": "asphalt",
+    "tiger:cfcc": "A31",
+    "tiger:county": "Ontario, NY",
+    "tiger:name_base": "Exchange",
+    "tiger:name_base_1": "State Highway 14",
+    "tiger:name_type": "St",
+    "tiger:zip_left": "14456",
+    "tiger:zip_right": "14456"
+  }
+},
+{
+  "type": "way",
   "id": 961147179,
   "nodes": [
     5254955316,
@@ -41812,6 +42977,109 @@
     "tiger:reviewed": "no",
     "tiger:zip_left": "14456",
     "tiger:zip_right": "14456"
+  }
+},
+{
+  "type": "way",
+  "id": 961147194,
+  "nodes": [
+    212788481,
+    212809082,
+    10726786827,
+    212809085,
+    10735440425,
+    10735440426,
+    1287055429,
+    10735440427,
+    10735440428,
+    10735440431,
+    10735440430,
+    10735440429,
+    212774438,
+    10735440432,
+    10735440433,
+    10735440434,
+    1287055347,
+    212809088
+  ],
+  "tags": {
+    "NHS": "yes",
+    "bicycle": "yes",
+    "foot": "yes",
+    "hgv": "designated",
+    "hgv:state_network": "yes",
+    "highway": "trunk",
+    "lanes": "2",
+    "name": "South Main Street",
+    "name_1": "State Highway 14",
+    "rcn_ref": "14",
+    "ref": "NY 14",
+    "source:hgv:state_network": "NYSDOT https://www.dot.ny.gov/divisions/operating/oom/transportation-systems/repository/2010%20trk%20access%20bk.pdf",
+    "surface": "asphalt",
+    "tiger:cfcc": "A21",
+    "tiger:county": "Ontario, NY",
+    "tiger:name_base": "Main",
+    "tiger:name_base_1": "State Highway 14",
+    "tiger:name_direction_prefix": "S",
+    "tiger:name_type": "St",
+    "tiger:zip_left": "14456",
+    "tiger:zip_right": "14456"
+  }
+},
+{
+  "type": "way",
+  "id": 961147195,
+  "nodes": [
+    212804977,
+    10762062187,
+    10659719406,
+    10665159395,
+    567379500
+  ],
+  "tags": {
+    "NHS": "yes",
+    "bicycle": "yes",
+    "foot": "yes",
+    "hgv": "designated",
+    "hgv:state_network": "yes",
+    "highway": "trunk",
+    "lanes": "2",
+    "name": "South Main Street",
+    "name_1": "State Highway 14",
+    "rcn_ref": "14",
+    "ref": "NY 14",
+    "source:hgv:state_network": "NYSDOT https://www.dot.ny.gov/divisions/operating/oom/transportation-systems/repository/2010%20trk%20access%20bk.pdf",
+    "surface": "asphalt",
+    "tiger:cfcc": "A21",
+    "tiger:county": "Ontario, NY",
+    "tiger:name_base": "Main",
+    "tiger:name_base_1": "State Highway 14",
+    "tiger:name_direction_prefix": "S",
+    "tiger:name_type": "St",
+    "tiger:zip_left": "14456",
+    "tiger:zip_right": "14456"
+  }
+},
+{
+  "type": "way",
+  "id": 961147196,
+  "nodes": [
+    5282969401,
+    567379499
+  ],
+  "tags": {
+    "NHS": "yes",
+    "bicycle": "yes",
+    "foot": "yes",
+    "hgv": "designated",
+    "hgv:state_network": "yes",
+    "highway": "trunk",
+    "lanes": "2",
+    "name": "Lake Front Drive",
+    "oneway": "yes",
+    "ref": "US 20;NY 5",
+    "source:hgv:state_network": "NYSDOT https://www.dot.ny.gov/divisions/operating/oom/transportation-systems/repository/2010%20trk%20access%20bk.pdf",
+    "surface": "asphalt"
   }
 },
 {
@@ -48915,6 +50183,36 @@
 },
 {
   "type": "way",
+  "id": 1152780680,
+  "nodes": [
+    212773888,
+    3477742548
+  ],
+  "tags": {
+    "NHS": "yes",
+    "bicycle": "yes",
+    "cycleway:both": "no",
+    "foot": "yes",
+    "highway": "trunk",
+    "lanes": "2",
+    "name": "Seneca Street",
+    "name_1": "State Highway 14",
+    "ref": "NY 14",
+    "shoulder": "no",
+    "sidewalk": "both",
+    "surface": "asphalt",
+    "tiger:cfcc": "A31",
+    "tiger:county": "Ontario, NY",
+    "tiger:name_base": "Seneca",
+    "tiger:name_base_1": "State Highway 14",
+    "tiger:name_type": "St",
+    "tiger:reviewed": "no",
+    "tiger:zip_left": "14456",
+    "tiger:zip_right": "14456"
+  }
+},
+{
+  "type": "way",
   "id": 1152782850,
   "nodes": [
     10722287464,
@@ -51111,6 +52409,37 @@
 },
 {
   "type": "way",
+  "id": 1289838239,
+  "nodes": [
+    5282969397,
+    212781434
+  ],
+  "tags": {
+    "NHS": "yes",
+    "bicycle": "yes",
+    "foot": "yes",
+    "hgv": "designated",
+    "hgv:state_network": "yes",
+    "highway": "trunk",
+    "lanes": "2",
+    "maxspeed": "35 mph",
+    "name": "Lake Front Drive",
+    "oneway": "yes",
+    "ref": "US 20;NY 5",
+    "source:hgv:state_network": "NYSDOT https://www.dot.ny.gov/divisions/operating/oom/transportation-systems/repository/2010%20trk%20access%20bk.pdf",
+    "surface": "asphalt",
+    "tiger:cfcc": "A21:A25",
+    "tiger:county": "Ontario, NY",
+    "tiger:name_base": "Hamilton:Lake Front",
+    "tiger:name_base_1": "State Highway 5:United States Highway 20",
+    "tiger:name_base_2": "State Highway 5:United States Highway 20",
+    "tiger:name_type": "Dr:St",
+    "tiger:zip_left": "14456",
+    "tiger:zip_right": "14456"
+  }
+},
+{
+  "type": "way",
   "id": 1289838257,
   "nodes": [
     11959931301,
@@ -51584,6 +52913,58 @@
 },
 {
   "type": "way",
+  "id": 1304474006,
+  "nodes": [
+    212806825,
+    212768313,
+    212768340,
+    10697774721,
+    212822525,
+    10697718155,
+    212752374,
+    5254905898,
+    13954068582,
+    212793426,
+    8105524972,
+    212820759,
+    8105524979,
+    8105545917,
+    212820021,
+    8105545922,
+    14027787678,
+    8105524988,
+    212806006,
+    8105524992,
+    212829867
+  ],
+  "tags": {
+    "NHS": "yes",
+    "bicycle": "yes",
+    "foot": "yes",
+    "hgv": "designated",
+    "hgv:state_network": "yes",
+    "highway": "trunk",
+    "lanes": "4",
+    "lit": "yes",
+    "maxspeed": "35 mph",
+    "name": "Hamilton Street",
+    "ref": "US 20;NY 5",
+    "sidewalk:both": "yes",
+    "source:hgv:state_network": "NYSDOT https://www.dot.ny.gov/divisions/operating/oom/transportation-systems/repository/2010%20trk%20access%20bk.pdf",
+    "surface": "asphalt",
+    "tiger:cfcc": "A21",
+    "tiger:county": "Ontario, NY",
+    "tiger:name_base": "Hamilton",
+    "tiger:name_base_1": "State Highway 5",
+    "tiger:name_base_2": "United States Highway 20",
+    "tiger:name_type": "St",
+    "tiger:reviewed": "no",
+    "tiger:zip_left": "14456",
+    "tiger:zip_right": "14456"
+  }
+},
+{
+  "type": "way",
   "id": 1304474008,
   "nodes": [
     2592365197,
@@ -51754,6 +53135,39 @@
   "tags": {
     "highway": "path",
     "informal": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1319296792,
+  "nodes": [
+    212779357,
+    212815335,
+    7711760038,
+    212815340,
+    12209350587,
+    12209350588,
+    212815341
+  ],
+  "tags": {
+    "NHS": "yes",
+    "bicycle": "yes",
+    "foot": "yes",
+    "hgv": "designated",
+    "hgv:state_network": "yes",
+    "highway": "trunk",
+    "lanes": "1",
+    "maxspeed": "45 mph",
+    "name": "Lake Front Drive",
+    "oneway": "yes",
+    "ref": "US 20;NY 5",
+    "source:hgv:state_network": "NYSDOT https://www.dot.ny.gov/divisions/operating/oom/transportation-systems/repository/2010%20trk%20access%20bk.pdf",
+    "surface": "asphalt",
+    "tiger:cfcc": "A25",
+    "tiger:county": "Ontario, NY",
+    "tiger:name_base": "United States Highway 20",
+    "tiger:name_base_1": "State Highway 5",
+    "tiger:reviewed": "no"
   }
 },
 {
@@ -56055,15 +57469,63 @@
 },
 {
   "type": "node",
+  "id": 212788470,
+  "lat": 42.8476227,
+  "lon": -76.9799978
+},
+{
+  "type": "node",
+  "id": 212788472,
+  "lat": 42.8477845,
+  "lon": -76.9800357
+},
+{
+  "type": "node",
+  "id": 212788475,
+  "lat": 42.8493002,
+  "lon": -76.9807081
+},
+{
+  "type": "node",
+  "id": 212788479,
+  "lat": 42.8496502,
+  "lon": -76.9808070
+},
+{
+  "type": "node",
+  "id": 212788481,
+  "lat": 42.8501284,
+  "lon": -76.9809098
+},
+{
+  "type": "node",
   "id": 212809082,
   "lat": 42.8503386,
   "lon": -76.9809592
 },
 {
   "type": "node",
+  "id": 212809085,
+  "lat": 42.8507005,
+  "lon": -76.9810419
+},
+{
+  "type": "node",
+  "id": 1287055361,
+  "lat": 42.8482109,
+  "lon": -76.9802062
+},
+{
+  "type": "node",
   "id": 1287055400,
   "lat": 42.8495601,
   "lon": -76.9832525
+},
+{
+  "type": "node",
+  "id": 1287055442,
+  "lat": 42.8485203,
+  "lon": -76.9803829
 },
 {
   "type": "node",
@@ -56085,6 +57547,12 @@
 },
 {
   "type": "node",
+  "id": 1287055548,
+  "lat": 42.8489304,
+  "lon": -76.9805909
+},
+{
+  "type": "node",
   "id": 1287055549,
   "lat": 42.8500735,
   "lon": -76.9829062
@@ -56094,6 +57562,12 @@
   "id": 1287055557,
   "lat": 42.8502262,
   "lon": -76.9829593
+},
+{
+  "type": "node",
+  "id": 2447397445,
+  "lat": 42.8471915,
+  "lon": -76.9799144
 },
 {
   "type": "node",
@@ -56349,6 +57823,18 @@
 },
 {
   "type": "node",
+  "id": 8099219924,
+  "lat": 42.8484005,
+  "lon": -76.9803063
+},
+{
+  "type": "node",
+  "id": 8099219934,
+  "lat": 42.8478872,
+  "lon": -76.9800679
+},
+{
+  "type": "node",
   "id": 8099219937,
   "lat": 42.8486800,
   "lon": -76.9796948
@@ -56517,6 +58003,12 @@
 },
 {
   "type": "node",
+  "id": 10735440421,
+  "lat": 42.8491459,
+  "lon": -76.9806614
+},
+{
+  "type": "node",
   "id": 10735440422,
   "lat": 42.8503493,
   "lon": -76.9807358
@@ -56532,6 +58024,12 @@
   "id": 10735440424,
   "lat": 42.8503537,
   "lon": -76.9808435
+},
+{
+  "type": "node",
+  "id": 10735446423,
+  "lat": 42.8480532,
+  "lon": -76.9801320
 },
 {
   "type": "node",
@@ -56622,6 +58120,24 @@
   "id": 212752357,
   "lat": 42.8535575,
   "lon": -76.9983028
+},
+{
+  "type": "node",
+  "id": 212768313,
+  "lat": 42.8570891,
+  "lon": -77.0030598
+},
+{
+  "type": "node",
+  "id": 212768340,
+  "lat": 42.8571636,
+  "lon": -77.0027317
+},
+{
+  "type": "node",
+  "id": 212806825,
+  "lat": 42.8569583,
+  "lon": -77.0036791
 },
 {
   "type": "node",
@@ -59433,9 +60949,69 @@
 },
 {
   "type": "node",
+  "id": 212752374,
+  "lat": 42.8576557,
+  "lon": -77.0004021
+},
+{
+  "type": "node",
+  "id": 212793426,
+  "lat": 42.8577181,
+  "lon": -77.0000874
+},
+{
+  "type": "node",
   "id": 212810138,
   "lat": 42.8634821,
   "lon": -76.9982600
+},
+{
+  "type": "node",
+  "id": 212820759,
+  "lat": 42.8579921,
+  "lon": -76.9988238
+},
+{
+  "type": "node",
+  "id": 212822525,
+  "lat": 42.8573661,
+  "lon": -77.0017531
+},
+{
+  "type": "node",
+  "id": 5254905898,
+  "lat": 42.8576614,
+  "lon": -77.0003713
+},
+{
+  "type": "node",
+  "id": 8105524972,
+  "lat": 42.8579822,
+  "lon": -76.9988689
+},
+{
+  "type": "node",
+  "id": 8105524979,
+  "lat": 42.8580030,
+  "lon": -76.9987696
+},
+{
+  "type": "node",
+  "id": 10697718155,
+  "lat": 42.8574673,
+  "lon": -77.0012818
+},
+{
+  "type": "node",
+  "id": 10697774721,
+  "lat": 42.8573501,
+  "lon": -77.0018306
+},
+{
+  "type": "node",
+  "id": 13954068582,
+  "lat": 42.8576762,
+  "lon": -77.0002977
 },
 {
   "type": "node",
@@ -59454,6 +61030,12 @@
   "id": 212779704,
   "lat": 42.8637097,
   "lon": -76.9970959
+},
+{
+  "type": "node",
+  "id": 212806006,
+  "lat": 42.8583880,
+  "lon": -76.9968350
 },
 {
   "type": "node",
@@ -59508,6 +61090,12 @@
   "id": 212818212,
   "lat": 42.8625851,
   "lon": -76.9943905
+},
+{
+  "type": "node",
+  "id": 212820021,
+  "lat": 42.8581850,
+  "lon": -76.9978628
 },
 {
   "type": "node",
@@ -65955,9 +67543,33 @@
 },
 {
   "type": "node",
+  "id": 8105524988,
+  "lat": 42.8583750,
+  "lon": -76.9969008
+},
+{
+  "type": "node",
+  "id": 8105524992,
+  "lat": 42.8583998,
+  "lon": -76.9967787
+},
+{
+  "type": "node",
   "id": 8105524993,
   "lat": 42.8577653,
   "lon": -76.9965933
+},
+{
+  "type": "node",
+  "id": 8105545917,
+  "lat": 42.8581428,
+  "lon": -76.9980730
+},
+{
+  "type": "node",
+  "id": 8105545922,
+  "lat": 42.8582276,
+  "lon": -76.9976438
 },
 {
   "type": "node",
@@ -68106,6 +69718,12 @@
   "id": 14027326072,
   "lat": 42.8626289,
   "lon": -76.9946777
+},
+{
+  "type": "node",
+  "id": 14027787678,
+  "lat": 42.8583643,
+  "lon": -76.9969548
 },
 {
   "type": "node",
@@ -84867,6 +86485,12 @@
 },
 {
   "type": "node",
+  "id": 212809089,
+  "lat": 42.8553302,
+  "lon": -76.9812250
+},
+{
+  "type": "node",
   "id": 212809094,
   "lat": 42.8569766,
   "lon": -76.9815473
@@ -84897,6 +86521,12 @@
 },
 {
   "type": "node",
+  "id": 1287055347,
+  "lat": 42.8526334,
+  "lon": -76.9807630
+},
+{
+  "type": "node",
   "id": 1287055371,
   "lat": 42.8517880,
   "lon": -76.9821337
@@ -84906,6 +86536,12 @@
   "id": 1287055386,
   "lat": 42.8509489,
   "lon": -76.9829423
+},
+{
+  "type": "node",
+  "id": 1287055429,
+  "lat": 42.8510801,
+  "lon": -76.9810647
 },
 {
   "type": "node",
@@ -87945,6 +89581,12 @@
 },
 {
   "type": "node",
+  "id": 10043022779,
+  "lat": 42.8558010,
+  "lon": -76.9813091
+},
+{
+  "type": "node",
   "id": 10043022780,
   "lat": 42.8567629,
   "lon": -76.9826756
@@ -89415,6 +91057,18 @@
 },
 {
   "type": "node",
+  "id": 10665270786,
+  "lat": 42.8561428,
+  "lon": -76.9813744
+},
+{
+  "type": "node",
+  "id": 10665270787,
+  "lat": 42.8563015,
+  "lon": -76.9814039
+},
+{
+  "type": "node",
   "id": 10665270788,
   "lat": 42.8564922,
   "lon": -76.9814427
@@ -89529,6 +91183,18 @@
 },
 {
   "type": "node",
+  "id": 10665284129,
+  "lat": 42.8566864,
+  "lon": -76.9814820
+},
+{
+  "type": "node",
+  "id": 10665284130,
+  "lat": 42.8565575,
+  "lon": -76.9814552
+},
+{
+  "type": "node",
   "id": 10665284131,
   "lat": 42.8568764,
   "lon": -76.9820997
@@ -89550,6 +91216,66 @@
   "id": 10665330291,
   "lat": 42.8568909,
   "lon": -76.9824177
+},
+{
+  "type": "node",
+  "id": 10735440425,
+  "lat": 42.8508076,
+  "lon": -76.9810588
+},
+{
+  "type": "node",
+  "id": 10735440426,
+  "lat": 42.8509447,
+  "lon": -76.9810671
+},
+{
+  "type": "node",
+  "id": 10735440427,
+  "lat": 42.8511672,
+  "lon": -76.9810536
+},
+{
+  "type": "node",
+  "id": 10735440428,
+  "lat": 42.8512300,
+  "lon": -76.9810445
+},
+{
+  "type": "node",
+  "id": 10735440429,
+  "lat": 42.8522461,
+  "lon": -76.9807725
+},
+{
+  "type": "node",
+  "id": 10735440430,
+  "lat": 42.8521513,
+  "lon": -76.9807882
+},
+{
+  "type": "node",
+  "id": 10735440431,
+  "lat": 42.8520627,
+  "lon": -76.9808093
+},
+{
+  "type": "node",
+  "id": 10735440432,
+  "lat": 42.8524256,
+  "lon": -76.9807577
+},
+{
+  "type": "node",
+  "id": 10735440433,
+  "lat": 42.8524958,
+  "lon": -76.9807555
+},
+{
+  "type": "node",
+  "id": 10735440434,
+  "lat": 42.8525696,
+  "lon": -76.9807568
 },
 {
   "type": "node",
@@ -89892,6 +91618,18 @@
   "id": 212822932,
   "lat": 42.8629096,
   "lon": -76.9854060
+},
+{
+  "type": "node",
+  "id": 212829869,
+  "lat": 42.8595600,
+  "lon": -76.9908360
+},
+{
+  "type": "node",
+  "id": 567379498,
+  "lat": 42.8607981,
+  "lon": -76.9851836
 },
 {
   "type": "node",
@@ -101841,6 +103579,18 @@
 },
 {
   "type": "node",
+  "id": 212781434,
+  "lat": 42.8609478,
+  "lon": -76.9846860
+},
+{
+  "type": "node",
+  "id": 212781447,
+  "lat": 42.8620407,
+  "lon": -76.9833198
+},
+{
+  "type": "node",
   "id": 212786657,
   "lat": 42.8637580,
   "lon": -76.9823730
@@ -101859,15 +103609,189 @@
 },
 {
   "type": "node",
+  "id": 212804977,
+  "lat": 42.8604641,
+  "lon": -76.9827099
+},
+{
+  "type": "node",
+  "id": 212809098,
+  "lat": 42.8579084,
+  "lon": -76.9818180
+},
+{
+  "type": "node",
+  "id": 212809101,
+  "lat": 42.8584490,
+  "lon": -76.9819974
+},
+{
+  "type": "node",
+  "id": 212809104,
+  "lat": 42.8591359,
+  "lon": -76.9822039
+},
+{
+  "type": "node",
+  "id": 212809109,
+  "lat": 42.8613622,
+  "lon": -76.9830624
+},
+{
+  "type": "node",
   "id": 212809113,
   "lat": 42.8629865,
   "lon": -76.9836825
 },
 {
   "type": "node",
+  "id": 212815276,
+  "lat": 42.8620651,
+  "lon": -76.9812581
+},
+{
+  "type": "node",
+  "id": 212815279,
+  "lat": 42.8622090,
+  "lon": -76.9810800
+},
+{
+  "type": "node",
+  "id": 212815282,
+  "lat": 42.8624690,
+  "lon": -76.9808260
+},
+{
+  "type": "node",
+  "id": 212815285,
+  "lat": 42.8627110,
+  "lon": -76.9806550
+},
+{
+  "type": "node",
+  "id": 212815287,
+  "lat": 42.8630020,
+  "lon": -76.9804990
+},
+{
+  "type": "node",
+  "id": 212815289,
+  "lat": 42.8632670,
+  "lon": -76.9804060
+},
+{
+  "type": "node",
+  "id": 212815291,
+  "lat": 42.8635530,
+  "lon": -76.9803540
+},
+{
+  "type": "node",
+  "id": 212831324,
+  "lat": 42.8615160,
+  "lon": -76.9822080
+},
+{
+  "type": "node",
+  "id": 213281580,
+  "lat": 42.8620043,
+  "lon": -76.9811853
+},
+{
+  "type": "node",
+  "id": 213281582,
+  "lat": 42.8620669,
+  "lon": -76.9811060
+},
+{
+  "type": "node",
+  "id": 213281584,
+  "lat": 42.8622133,
+  "lon": -76.9809379
+},
+{
+  "type": "node",
+  "id": 213281586,
+  "lat": 42.8624760,
+  "lon": -76.9807050
+},
+{
+  "type": "node",
+  "id": 213281587,
+  "lat": 42.8627570,
+  "lon": -76.9805170
+},
+{
+  "type": "node",
+  "id": 213281590,
+  "lat": 42.8630250,
+  "lon": -76.9803750
+},
+{
+  "type": "node",
+  "id": 213281593,
+  "lat": 42.8631430,
+  "lon": -76.9803280
+},
+{
+  "type": "node",
+  "id": 213281595,
+  "lat": 42.8633660,
+  "lon": -76.9802620
+},
+{
+  "type": "node",
+  "id": 213281597,
+  "lat": 42.8636290,
+  "lon": -76.9802130
+},
+{
+  "type": "node",
+  "id": 567379499,
+  "lat": 42.8609407,
+  "lon": -76.9843361
+},
+{
+  "type": "node",
+  "id": 567379500,
+  "lat": 42.8611544,
+  "lon": -76.9829829
+},
+{
+  "type": "node",
   "id": 665366443,
   "lat": 42.8603515,
   "lon": -76.9842318
+},
+{
+  "type": "node",
+  "id": 665366452,
+  "lat": 42.8613481,
+  "lon": -76.9827744
+},
+{
+  "type": "node",
+  "id": 665366456,
+  "lat": 42.8612171,
+  "lon": -76.9833362
+},
+{
+  "type": "node",
+  "id": 665366458,
+  "lat": 42.8611582,
+  "lon": -76.9832295
+},
+{
+  "type": "node",
+  "id": 665366460,
+  "lat": 42.8612709,
+  "lon": -76.9827509
+},
+{
+  "type": "node",
+  "id": 665366463,
+  "lat": 42.8614431,
+  "lon": -76.9821552
 },
 {
   "type": "node",
@@ -101931,9 +103855,21 @@
 },
 {
   "type": "node",
+  "id": 5282969397,
+  "lat": 42.8610180,
+  "lon": -76.9843575
+},
+{
+  "type": "node",
   "id": 5282969398,
   "lat": 42.8610728,
   "lon": -76.9844563
+},
+{
+  "type": "node",
+  "id": 5282969401,
+  "lat": 42.8608725,
+  "lon": -76.9846623
 },
 {
   "type": "node",
@@ -103086,6 +105022,12 @@
   "id": 6603943899,
   "lat": 42.8611163,
   "lon": -76.9830679
+},
+{
+  "type": "node",
+  "id": 6611209829,
+  "lat": 42.8621248,
+  "lon": -76.9810330
 },
 {
   "type": "node",
@@ -104289,6 +106231,54 @@
 },
 {
   "type": "node",
+  "id": 8750350995,
+  "lat": 42.8615429,
+  "lon": -76.9819325
+},
+{
+  "type": "node",
+  "id": 8750350996,
+  "lat": 42.8616511,
+  "lon": -76.9817206
+},
+{
+  "type": "node",
+  "id": 8750350997,
+  "lat": 42.8618800,
+  "lon": -76.9813492
+},
+{
+  "type": "node",
+  "id": 8750350998,
+  "lat": 42.8617739,
+  "lon": -76.9815210
+},
+{
+  "type": "node",
+  "id": 8750350999,
+  "lat": 42.8616099,
+  "lon": -76.9820023
+},
+{
+  "type": "node",
+  "id": 8750351000,
+  "lat": 42.8617185,
+  "lon": -76.9817923
+},
+{
+  "type": "node",
+  "id": 8750351001,
+  "lat": 42.8618379,
+  "lon": -76.9815899
+},
+{
+  "type": "node",
+  "id": 8750351002,
+  "lat": 42.8619488,
+  "lon": -76.9814200
+},
+{
+  "type": "node",
   "id": 8796708986,
   "lat": 42.8594222,
   "lon": -76.9826251
@@ -104781,6 +106771,24 @@
 },
 {
   "type": "node",
+  "id": 10040128836,
+  "lat": 42.8613611,
+  "lon": -76.9824047
+},
+{
+  "type": "node",
+  "id": 10040128837,
+  "lat": 42.8613936,
+  "lon": -76.9822979
+},
+{
+  "type": "node",
+  "id": 10040128838,
+  "lat": 42.8614656,
+  "lon": -76.9823451
+},
+{
+  "type": "node",
   "id": 10040201398,
   "lat": 42.8585820,
   "lon": -76.9850328
@@ -105132,6 +107140,18 @@
   "id": 10040325684,
   "lat": 42.8573347,
   "lon": -76.9816451
+},
+{
+  "type": "node",
+  "id": 10040325686,
+  "lat": 42.8574235,
+  "lon": -76.9816696
+},
+{
+  "type": "node",
+  "id": 10040325688,
+  "lat": 42.8581515,
+  "lon": -76.9818918
 },
 {
   "type": "node",
@@ -105588,6 +107608,18 @@
   "id": 10040471774,
   "lat": 42.8581032,
   "lon": -76.9847026
+},
+{
+  "type": "node",
+  "id": 10040473745,
+  "lat": 42.8614043,
+  "lon": -76.9825516
+},
+{
+  "type": "node",
+  "id": 10040473746,
+  "lat": 42.8613278,
+  "lon": -76.9825239
 },
 {
   "type": "node",
@@ -106134,6 +108166,12 @@
   "id": 10043567820,
   "lat": 42.8634674,
   "lon": -76.9834244
+},
+{
+  "type": "node",
+  "id": 10043567821,
+  "lat": 42.8633210,
+  "lon": -76.9838087
 },
 {
   "type": "node",
@@ -121353,6 +123391,12 @@
 },
 {
   "type": "node",
+  "id": 212765993,
+  "lat": 42.8687213,
+  "lon": -76.9811013
+},
+{
+  "type": "node",
   "id": 212765998,
   "lat": 42.8691037,
   "lon": -76.9822176
@@ -121503,9 +123547,21 @@
 },
 {
   "type": "node",
+  "id": 212787118,
+  "lat": 42.8681390,
+  "lon": -76.9813630
+},
+{
+  "type": "node",
   "id": 212787121,
   "lat": 42.8696292,
   "lon": -76.9807223
+},
+{
+  "type": "node",
+  "id": 212787123,
+  "lat": 42.8696934,
+  "lon": -76.9806922
 },
 {
   "type": "node",
@@ -121518,6 +123574,12 @@
   "id": 212787528,
   "lat": 42.8679663,
   "lon": -76.9845274
+},
+{
+  "type": "node",
+  "id": 212789033,
+  "lat": 42.8641742,
+  "lon": -76.9841390
 },
 {
   "type": "node",
@@ -121587,6 +123649,12 @@
 },
 {
   "type": "node",
+  "id": 212809046,
+  "lat": 42.8661033,
+  "lon": -76.9848764
+},
+{
+  "type": "node",
   "id": 212809048,
   "lat": 42.8662317,
   "lon": -76.9849267
@@ -121611,6 +123679,54 @@
 },
 {
   "type": "node",
+  "id": 212815293,
+  "lat": 42.8641100,
+  "lon": -76.9803460
+},
+{
+  "type": "node",
+  "id": 212815296,
+  "lat": 42.8646170,
+  "lon": -76.9803470
+},
+{
+  "type": "node",
+  "id": 212815309,
+  "lat": 42.8648150,
+  "lon": -76.9803452
+},
+{
+  "type": "node",
+  "id": 212815311,
+  "lat": 42.8649914,
+  "lon": -76.9803484
+},
+{
+  "type": "node",
+  "id": 212815323,
+  "lat": 42.8684088,
+  "lon": -76.9797820
+},
+{
+  "type": "node",
+  "id": 212815326,
+  "lat": 42.8690245,
+  "lon": -76.9794057
+},
+{
+  "type": "node",
+  "id": 212815328,
+  "lat": 42.8694013,
+  "lon": -76.9791012
+},
+{
+  "type": "node",
+  "id": 212815332,
+  "lat": 42.8696314,
+  "lon": -76.9788832
+},
+{
+  "type": "node",
   "id": 212819968,
   "lat": 42.8663631,
   "lon": -76.9808752
@@ -121626,6 +123742,18 @@
   "id": 213271921,
   "lat": 42.8673340,
   "lon": -76.9788260
+},
+{
+  "type": "node",
+  "id": 213281599,
+  "lat": 42.8639130,
+  "lon": -76.9802000
+},
+{
+  "type": "node",
+  "id": 213281603,
+  "lat": 42.8649584,
+  "lon": -76.9802392
 },
 {
   "type": "node",
@@ -122889,15 +125017,51 @@
 },
 {
   "type": "node",
+  "id": 3477742551,
+  "lat": 42.8666835,
+  "lon": -76.9830983
+},
+{
+  "type": "node",
+  "id": 3477742553,
+  "lat": 42.8666826,
+  "lon": -76.9846691
+},
+{
+  "type": "node",
   "id": 3477742554,
   "lat": 42.8666833,
   "lon": -76.9834707
 },
 {
   "type": "node",
+  "id": 3477742555,
+  "lat": 42.8666832,
+  "lon": -76.9837070
+},
+{
+  "type": "node",
   "id": 3477742556,
   "lat": 42.8666830,
   "lon": -76.9840572
+},
+{
+  "type": "node",
+  "id": 3477742559,
+  "lat": 42.8677001,
+  "lon": -76.9815293
+},
+{
+  "type": "node",
+  "id": 3477742560,
+  "lat": 42.8682631,
+  "lon": -76.9813072
+},
+{
+  "type": "node",
+  "id": 3477742561,
+  "lat": 42.8687754,
+  "lon": -76.9795682
 },
 {
   "type": "node",
@@ -128103,6 +130267,18 @@
 },
 {
   "type": "node",
+  "id": 6611209819,
+  "lat": 42.8673598,
+  "lon": -76.9801700
+},
+{
+  "type": "node",
+  "id": 6611209827,
+  "lat": 42.8669352,
+  "lon": -76.9802381
+},
+{
+  "type": "node",
   "id": 6757603158,
   "lat": 42.8662333,
   "lon": -76.9850941
@@ -130911,6 +133087,12 @@
 },
 {
   "type": "node",
+  "id": 10704261289,
+  "lat": 42.8668018,
+  "lon": -76.9819408
+},
+{
+  "type": "node",
   "id": 10704273887,
   "lat": 42.8665523,
   "lon": -76.9842063
@@ -131295,6 +133477,18 @@
 },
 {
   "type": "node",
+  "id": 10704994286,
+  "lat": 42.8682363,
+  "lon": -76.9798702
+},
+{
+  "type": "node",
+  "id": 10704994287,
+  "lat": 42.8681336,
+  "lon": -76.9799184
+},
+{
+  "type": "node",
   "id": 10722144268,
   "lat": 42.8685352,
   "lon": -76.9829054
@@ -131424,6 +133618,24 @@
   "id": 10722210271,
   "lat": 42.8703776,
   "lon": -76.9796114
+},
+{
+  "type": "node",
+  "id": 10722210272,
+  "lat": 42.8688949,
+  "lon": -76.9794908
+},
+{
+  "type": "node",
+  "id": 10722210273,
+  "lat": 42.8686234,
+  "lon": -76.9796672
+},
+{
+  "type": "node",
+  "id": 10722210274,
+  "lat": 42.8685137,
+  "lon": -76.9797235
 },
 {
   "type": "node",
@@ -132993,6 +135205,30 @@
 },
 {
   "type": "node",
+  "id": 12209350590,
+  "lat": 42.8658846,
+  "lon": -76.9803581
+},
+{
+  "type": "node",
+  "id": 12209350591,
+  "lat": 42.8664118,
+  "lon": -76.9803529
+},
+{
+  "type": "node",
+  "id": 12209350592,
+  "lat": 42.8669487,
+  "lon": -76.9803451
+},
+{
+  "type": "node",
+  "id": 12209350593,
+  "lat": 42.8673785,
+  "lon": -76.9802724
+},
+{
+  "type": "node",
   "id": 12209350594,
   "lat": 42.8678004,
   "lon": -76.9801546
@@ -133008,6 +135244,42 @@
   "id": 12209350596,
   "lat": 42.8680508,
   "lon": -76.9800620
+},
+{
+  "type": "node",
+  "id": 12209350597,
+  "lat": 42.8682393,
+  "lon": -76.9799812
+},
+{
+  "type": "node",
+  "id": 12209350598,
+  "lat": 42.8686434,
+  "lon": -76.9797702
+},
+{
+  "type": "node",
+  "id": 12209350599,
+  "lat": 42.8688030,
+  "lon": -76.9796699
+},
+{
+  "type": "node",
+  "id": 12209350600,
+  "lat": 42.8690542,
+  "lon": -76.9794902
+},
+{
+  "type": "node",
+  "id": 12209366601,
+  "lat": 42.8694536,
+  "lon": -76.9791786
+},
+{
+  "type": "node",
+  "id": 12209366602,
+  "lat": 42.8697424,
+  "lon": -76.9789222
 },
 {
   "type": "node",
@@ -135213,9 +137485,33 @@
 },
 {
   "type": "node",
+  "id": 212773795,
+  "lat": 42.8722767,
+  "lon": -76.9795836
+},
+{
+  "type": "node",
   "id": 212775912,
   "lat": 42.8756351,
   "lon": -76.9839153
+},
+{
+  "type": "node",
+  "id": 212780678,
+  "lat": 42.8726310,
+  "lon": -76.9794274
+},
+{
+  "type": "node",
+  "id": 212786541,
+  "lat": 42.8740880,
+  "lon": -76.9788267
+},
+{
+  "type": "node",
+  "id": 212787126,
+  "lat": 42.8703910,
+  "lon": -76.9803765
 },
 {
   "type": "node",
@@ -135225,9 +137521,27 @@
 },
 {
   "type": "node",
+  "id": 212787137,
+  "lat": 42.8715364,
+  "lon": -76.9799162
+},
+{
+  "type": "node",
+  "id": 212787139,
+  "lat": 42.8729124,
+  "lon": -76.9793080
+},
+{
+  "type": "node",
   "id": 212791576,
   "lat": 42.8738825,
   "lon": -76.9838331
+},
+{
+  "type": "node",
+  "id": 212797130,
+  "lat": 42.8709466,
+  "lon": -76.9801567
 },
 {
   "type": "node",
@@ -135276,6 +137590,12 @@
   "id": 1287152096,
   "lat": 42.8709765,
   "lon": -76.9831724
+},
+{
+  "type": "node",
+  "id": 3477742564,
+  "lat": 42.8705180,
+  "lon": -76.9803254
 },
 {
   "type": "node",
@@ -137307,6 +139627,18 @@
 },
 {
   "type": "node",
+  "id": 212815335,
+  "lat": 42.8699702,
+  "lon": -76.9785177
+},
+{
+  "type": "node",
+  "id": 212815340,
+  "lat": 42.8703432,
+  "lon": -76.9780315
+},
+{
+  "type": "node",
   "id": 802449553,
   "lat": 42.8677215,
   "lon": -76.9783558
@@ -138363,6 +140695,12 @@
 },
 {
   "type": "node",
+  "id": 7711760038,
+  "lat": 42.8701851,
+  "lon": -76.9782514
+},
+{
+  "type": "node",
   "id": 10665776680,
   "lat": 42.8677747,
   "lon": -76.9785136
@@ -138717,9 +141055,81 @@
 },
 {
   "type": "node",
+  "id": 12209366604,
+  "lat": 42.8702125,
+  "lon": -76.9783702
+},
+{
+  "type": "node",
+  "id": 212787143,
+  "lat": 42.8747816,
+  "lon": -76.9785052
+},
+{
+  "type": "node",
+  "id": 212815341,
+  "lat": 42.8708055,
+  "lon": -76.9773449
+},
+{
+  "type": "node",
+  "id": 212815344,
+  "lat": 42.8709417,
+  "lon": -76.9770826
+},
+{
+  "type": "node",
+  "id": 212815348,
+  "lat": 42.8711391,
+  "lon": -76.9766617
+},
+{
+  "type": "node",
+  "id": 212815351,
+  "lat": 42.8713432,
+  "lon": -76.9761082
+},
+{
+  "type": "node",
+  "id": 212815353,
+  "lat": 42.8716086,
+  "lon": -76.9752389
+},
+{
+  "type": "node",
+  "id": 212815355,
+  "lat": 42.8717762,
+  "lon": -76.9746479
+},
+{
+  "type": "node",
+  "id": 212815358,
+  "lat": 42.8719514,
+  "lon": -76.9741184
+},
+{
+  "type": "node",
+  "id": 212815361,
+  "lat": 42.8720992,
+  "lon": -76.9737199
+},
+{
+  "type": "node",
+  "id": 212815373,
+  "lat": 42.8723245,
+  "lon": -76.9731231
+},
+{
+  "type": "node",
   "id": 2918499849,
   "lat": 42.8706805,
   "lon": -76.9762912
+},
+{
+  "type": "node",
+  "id": 3477742568,
+  "lat": 42.8752033,
+  "lon": -76.9783345
 },
 {
   "type": "node",
@@ -138924,6 +141334,18 @@
   "id": 4944970891,
   "lat": 42.8704688,
   "lon": -76.9767547
+},
+{
+  "type": "node",
+  "id": 6304442455,
+  "lat": 42.8714042,
+  "lon": -76.9759084
+},
+{
+  "type": "node",
+  "id": 6304442456,
+  "lat": 42.8716938,
+  "lon": -76.9749386
 },
 {
   "type": "node",
@@ -139266,6 +141688,36 @@
   "id": 11930095117,
   "lat": 42.8704022,
   "lon": -76.9774430
+},
+{
+  "type": "node",
+  "id": 12209350587,
+  "lat": 42.8705899,
+  "lon": -76.9776529
+},
+{
+  "type": "node",
+  "id": 12209350588,
+  "lat": 42.8707286,
+  "lon": -76.9774175
+},
+{
+  "type": "node",
+  "id": 12209366605,
+  "lat": 42.8705843,
+  "lon": -76.9778323
+},
+{
+  "type": "node",
+  "id": 12209366606,
+  "lat": 42.8707818,
+  "lon": -76.9774961
+},
+{
+  "type": "node",
+  "id": 12615540903,
+  "lat": 42.8751196,
+  "lon": -76.9783684
 },
 {
   "type": "node",
