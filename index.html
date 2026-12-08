@@ -689,6 +689,7 @@ function openBuildingPopup(b, latlng) {
   const div = document.createElement("div");
   div.innerHTML = `<div class="pop-title">${esc(b.name)}</div>
     ${b.also.length ? `<div class="pop-sub">Includes ${esc(b.also.slice(0, 3).join(", "))}${b.also.length > 3 ? " and more" : ""}</div>` : ""}
+    ${b.offCampus ? `<div class="pop-sub" style="color:#8a4b00;font-weight:600">Off campus: driving recommended</div>` : ""}
     <div class="pop-sub">${b.point ? "Outdoor space" : doors ? `♿ ${doors} accessible door${doors > 1 ? "s" : ""} marked` : "No accessible door marked yet"}</div>
     <div class="pop-btns"><button data-w="from">Start here</button><button class="primary" data-w="to">Go here</button></div>`;
   div.querySelectorAll("button").forEach(btn => btn.onclick = () => {
@@ -860,7 +861,7 @@ function suggestions(which, q) {
     return [score, b];
   }).filter(Boolean).sort((a, b) => a[0] - b[0] || a[1].name.localeCompare(b[1].name));
   scored.slice(0, q ? 8 : 60).forEach(([, b]) => items.push({ kind: "building", icon: "🏛", label: b.name, b,
-    hint: matchedAlso(b, words) || (edits.entrances.some(e => e.b === b.id) ? "♿ accessible door marked" : "") }));
+    hint: matchedAlso(b, words) || (b.offCampus ? "Off campus: driving recommended" : "") || (edits.entrances.some(e => e.b === b.id) ? "♿ accessible door marked" : "") }));
   return items;
 }
 // If the search matched an office or room inside the building, say so ("Includes Au Bon Pain").
@@ -1009,7 +1010,7 @@ const POPULAR = [
   ["🎓", "Admissions Center", "Visits, tours and financial aid"],
   ["🛍", "Sherrill Hall & College Store", "Bookstore"],
   ["🛡", "Campus Safety", "Help and security"],
-  ["🎬", "Smith Opera House", "Downtown: films and live shows"],
+  ["🎬", "Smith Opera House", "Downtown, off campus: driving recommended"],
 ];
 function renderEmpty() {
   if (places.from && places.to) return;
@@ -1074,13 +1075,15 @@ function go({ keepView = false, instant = false } = {}) {
     if (opts.prefs[k] === "prefer") warns.push(`Includes <strong>${WHAT[k]}</strong>. No easier way was found.`);
     else if (k === "stairs") infos.push("This route uses stairs.");
   }
+  if (to.type === "building" && to.b.offCampus)
+    warns.unshift(`<strong>${esc(to.name)} is off campus</strong>, about ${fmtDist(total)} away. Driving there is recommended. The walk uses city sidewalks that haven't been checked for curb ramps or rough pavement.`);
   if (opts.accessible && to.type === "building" && !B.verifiedDoor) infos.push(`No accessible door marked for ${esc(to.name)} yet, so the route ends at the nearest path.`);
   if (opts.accessible && checkedLen < total * 0.95) infos.push(`Not checked in person yet. The map may be missing stairs or curbs. <button class="link-btn" data-act="edit" style="padding:0">Fix the map</button>`);
 
   const good = opts.accessible && !conds.has("stairs");
   const badge = good ? `<span class="badge good">♿ Step-free</span>` : conds.has("stairs") ? `<span class="badge bad">Has stairs</span>` : "";
   lastSummary = { title: `${mins} min <span style="font-weight:400;font-size:15px;color:var(--muted)">${fmtDist(total)}</span> ${badge}`,
-                  sub: `${opts.icon} to ${to.name}` };
+                  sub: to.b && to.b.offCampus ? `🚗 Off campus, driving recommended · ${to.name}` : `${opts.icon} to ${to.name}` };
   updatePeek();
   showResult(`
     <div class="summary"><span class="time">${mins} min</span><span class="dist">${fmtDist(total)}</span>

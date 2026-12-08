@@ -107,6 +107,7 @@ def main(src, dst):
             "outline": [[round(a, 7), round(b, 7)] for a, b in outline],
             "center": [round(lat, 7), round(lon, 7)],
             "wheelchair": t.get("wheelchair", ""),
+            "offCampus": not (s <= lat <= n and w_ <= lon <= e),
         })
     # Fields and open spaces: a point, given a small square outline so routing can reach it.
     for i, pt in enumerate(places.get("points", [])):
