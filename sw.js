@@ -3,14 +3,14 @@
    - App files: try the network first (so updates arrive), fall back to the saved copy after 4 s.
    - Map tiles, styles and fonts: show the saved copy straight away and refresh it in the background.
    Bump VERSION when the list of app files changes. */
-const VERSION = "hws-gps-v1";
+const VERSION = "hws-gps-v2";   // v2: new app logo
 const APP_CACHE = `${VERSION}-app`;
 const MAP_CACHE = `${VERSION}-map`;
 const MAP_LIMIT = 2500;   // map tile entries kept
 
 const APP_FILES = [
   "./", "index.html", "manifest.webmanifest", "data/campus-graph.js",
-  "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png",
+  "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png",
 ];
 const LIBRARIES = [
   "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css",

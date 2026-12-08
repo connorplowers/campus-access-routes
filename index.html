@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Campus Access Routes</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="theme-color" content="#4f2683">
 <meta name="mobile-web-app-capable" content="yes">
@@ -121,8 +121,7 @@
   header.top .sub { color: rgba(255,255,255,.8); }
   header.top .icon-btn { color: rgba(255,255,255,.85); border: 1.5px solid rgba(255,255,255,.35); width: 34px; height: 34px; font-size: 16px; }
   header.top .icon-btn:hover { background: rgba(255,255,255,.12); color: #fff; }
-  .logo { width: 36px; height: 36px; border-radius: 10px; background: #fff; color: var(--hws-purple);
-    display: grid; place-items: center; font-size: 20px; flex: none; }
+  .logo { width: 36px; height: 36px; border-radius: 9px; flex: none; display: block; box-shadow: 0 0 0 1.5px rgba(255,255,255,.5); }
   .titles { flex: 1; min-width: 0; }
   h1 { font-size: 17px; margin: 0; line-height: 1.2; }
   .sub { color: var(--muted); font-size: 13px; margin: 0; }
@@ -343,7 +342,7 @@
     header.top { margin: 0 -12px; border-radius: 0; padding: calc(8px + env(safe-area-inset-top)) 12px 11px; }
     header.top .sub { display: none; }
     header.top h1 { font-size: 16px; }
-    .logo { width: 30px; height: 30px; font-size: 17px; border-radius: 8px; }
+    .logo { width: 30px; height: 30px; border-radius: 7px; }
     .places { gap: 4px 8px; }
     .field input { height: 42px; }
     .profile-btn { min-height: 44px; padding: 4px 10px; }
@@ -377,7 +376,7 @@
 <div class="panel" id="panel">
 <section class="search-card" id="searchCard" aria-label="Plan a route">
   <header class="top">
-    <div class="logo" aria-hidden="true">♿</div>
+    <img class="logo" src="icons/icon-192.png" alt="" aria-hidden="true">
     <div class="titles">
       <h1>Campus Access Routes</h1>
       <p class="sub">Hobart and William Smith Colleges</p>

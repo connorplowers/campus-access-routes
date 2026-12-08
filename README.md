@@ -29,8 +29,9 @@ to test rerouting.
 
 ## Home-screen app and offline mode
 
-- **Icon and name:** `manifest.webmanifest` and the `icons/` folder make "Add to Home Screen" use the HWS GPS icon
-  (`icons/icon.svg`, exported to PNG sizes) and the name "HWS GPS".
+- **Icon and name:** `manifest.webmanifest` and the `icons/` folder make "Add to Home Screen" use the HWS GPS logo
+  and the name "HWS GPS". `icons/logo-original.png` is the source logo; the other PNGs are full-bleed square copies
+  (its white rounded corners filled with the logo's orange and green, since phones round icons themselves).
 - **Offline:** `sw.js` (a service worker) saves the app, campus data, map libraries and the campus/downtown map on the
   first visit. With weak or no service the app still opens, shows the saved map and plans routes. A banner says
   "No service · Offline mode" and switches to "Back online" by itself when the connection returns (checked every
