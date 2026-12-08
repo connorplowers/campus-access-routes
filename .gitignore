@@ -1,2 +1,10 @@
 .DS_Store
 .claude/
+
+# Never commit secrets. This site is public: anything in this repository is visible to everyone.
+.env
+.env.*
+*.pem
+*.key
+secrets*
+credentials*

@@ -67,6 +67,25 @@
   .seg button[aria-checked="true"] { background: var(--card); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.15); }
   .pf-done { width: 100%; margin-top: 14px; min-height: 46px; font-size: 16px; }
   body.editing .search-card { display: none; }
+  /* laptop only: card with a QR code for opening the app on a phone */
+  .phone-card { flex: none; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); }
+  .phone-open { display: flex; align-items: center; gap: 14px; width: 100%; padding: 12px 14px; border: none; background: none;
+    text-align: left; border-radius: var(--radius); }
+  .phone-open:hover { background: var(--accent-soft); }
+  .qr-small { flex: none; width: 92px; height: 92px; padding: 6px; background: #fff; border-radius: 8px; border: 1px solid var(--line); }
+  .qr-small img, .qr-small canvas, .qr-big img, .qr-big canvas { display: block; width: 100%; height: auto; }
+  .phone-text { display: flex; flex-direction: column; gap: 3px; font-size: 13px; color: var(--muted); }
+  .phone-text strong { font-size: 15px; color: var(--text); }
+  .phone-text .go { color: var(--accent); font-weight: 700; font-size: 14px; }
+  dialog.phone-dlg { max-width: 560px; }
+  .phone-dlg .cols { display: flex; gap: 20px; align-items: flex-start; }
+  .qr-big { flex: none; width: 200px; padding: 10px; background: #fff; border-radius: 12px; border: 1px solid var(--line); }
+  .phone-dlg h3 { margin: 0 0 4px; font-size: 15px; }
+  .phone-dlg ol { margin: 0 0 12px; padding-left: 20px; font-size: 14px; gap: 4px; }
+  .phone-url { font-family: ui-monospace, Menlo, monospace; font-size: 13px; word-break: break-all; color: var(--muted); margin: 8px 0 0; }
+  body.editing .phone-card, body.navigating .phone-card { display: none; }
+  @media (max-width: 720px) { .phone-card { display: none; } }
+  @media (display-mode: standalone) { .phone-card { display: none; } }
   .card-scroll { overflow-y: auto; padding: 16px 16px 12px; display: flex; flex-direction: column; gap: 14px; }
   .handle { display: none; }
   .peek { display: none; align-items: center; gap: 12px; padding: 6px 16px 14px; border: none; background: none; width: 100%; text-align: left; }
@@ -377,7 +396,33 @@
     <button class="link-btn" id="editBtn">✎ Fix the map</button>
   </footer>
 </section>
+
+<section class="phone-card" id="phoneCard" aria-label="Use it on your phone">
+  <button class="phone-open" id="phoneOpen" aria-haspopup="dialog">
+    <div class="qr-small" id="qrSmall" aria-hidden="true"></div>
+    <span class="phone-text"><strong>📱 Use it on your phone</strong>
+      <span>Scan with your phone's camera, then add it to your home screen like an app.</span>
+      <span class="go">How to add it ›</span></span>
+  </button>
+</section>
 </div>
+
+<dialog id="phoneDlg" class="phone-dlg" aria-labelledby="phoneTitle">
+  <h2 id="phoneTitle" style="margin:0 0 12px;font-size:19px">Put Campus Access Routes on your phone</h2>
+  <div class="cols">
+    <div><div class="qr-big" id="qrBig" role="img" aria-label="QR code for this site"></div><p class="phone-url" id="phoneUrl"></p></div>
+    <div>
+      <h3>1. Open it</h3>
+      <ol><li>Point your phone's camera at the code.</li><li>Tap the link that appears.</li></ol>
+      <h3>2. Add it to your home screen</h3>
+      <ol><li><strong>iPhone (Safari):</strong> tap Share <span aria-hidden="true">⬆︎</span>, then <em>Add to Home Screen</em>, then <em>Add</em>.</li>
+        <li><strong>Android (Chrome):</strong> tap <span aria-hidden="true">⋮</span>, then <em>Add to Home screen</em> or <em>Install app</em>.</li></ol>
+      <h3>3. Allow location</h3>
+      <ol><li>When you press <strong>▶ Start</strong>, choose <em>Allow</em> so directions can follow you.</li></ol>
+    </div>
+  </div>
+  <form method="dialog"><button class="btn primary" style="width:100%;margin-top:6px">Done</button></form>
+</dialog>
 
 <dialog id="profileDlg" class="pf-dialog" aria-labelledby="pfTitle">
   <h2 id="pfTitle" style="margin:0 0 4px;font-size:19px">How do you get around?</h2>
@@ -1384,6 +1429,24 @@ new ResizeObserver(() => document.documentElement.style.setProperty("--search-h"
 matchMedia("(max-width: 720px)").addEventListener("change", () => setSheet(isPhone() ? "peek" : "open"));
 setSheet(isPhone() ? "peek" : "open");
 $("helpBtn").onclick = () => $("help").showModal();
+
+/* ---------- laptop only: QR code to open the app on a phone ---------- */
+const PUBLIC_URL = "https://connorplowers.github.io/campus-access-routes/";
+const siteUrl = () => (location.protocol === "file:" || /^(localhost|127\.|\[::1\])/.test(location.hostname)) ? PUBLIC_URL : location.origin + location.pathname;
+function drawQr(el, size) {
+  if (el.dataset.done || !window.QRCode) return;
+  new QRCode(el, { text: siteUrl(), width: size, height: size, colorDark: "#000000", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.M });
+  el.dataset.done = "1";
+}
+if (!isPhone() && !matchMedia("(display-mode: standalone)").matches) {
+  const sc = document.createElement("script");
+  sc.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";
+  sc.onload = () => drawQr($("qrSmall"), 160);
+  sc.onerror = () => { $("qrSmall").textContent = "QR code unavailable offline"; };
+  document.head.appendChild(sc);
+}
+$("phoneUrl").textContent = siteUrl().replace(/^https:\/\//, "");
+$("phoneOpen").onclick = () => { drawQr($("qrBig"), 360); $("phoneDlg").showModal(); };
 function writeHash() {
   const enc = p => !p ? "" : p.type === "building" ? p.b.id : "";
   const h = new URLSearchParams();
