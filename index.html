@@ -274,8 +274,13 @@
     .pf-label { display: none; }
     .card { position: fixed; z-index: 1000; left: 0; right: 0; bottom: 0; max-height: 58%; border-radius: 18px 18px 0 0;
       padding-bottom: env(safe-area-inset-bottom); }
-    .handle { display: flex; justify-content: center; padding: 10px 0 4px; border: none; background: none; width: 100%; touch-action: none; }
-    .handle span { width: 44px; height: 5px; border-radius: 3px; background: var(--line); }
+    /* An arrow button, not a grab bar: a thin bar looks like the iPhone's swipe-home line. */
+    .handle { display: flex; justify-content: center; padding: 8px 0 2px; border: none; background: none; width: 100%; touch-action: none; }
+    .handle .chev { display: grid; place-items: center; width: 64px; height: 30px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent); border: 1.5px solid var(--accent); }
+    .handle .chev svg { transition: transform .2s ease; }
+    .handle[aria-expanded="true"] .chev svg { transform: rotate(180deg); }
+    .handle:active .chev { transform: scale(.95); }
     .peek { touch-action: none; }
     .card-scroll { padding-top: 4px; }
     .card.collapsed .card-scroll, .card.collapsed .foot { display: none; }
@@ -286,7 +291,7 @@
     .leaflet-top.leaflet-right { top: var(--search-h, 0px); }
     dialog.pf-dialog { width: 100%; max-width: none; max-height: 92%; margin: auto 0 0; border-radius: 18px 18px 0 0; }
   }
-  @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .card, .handle .chev svg { transition: none; } }
 </style>
 </head>
 <body>
@@ -331,7 +336,9 @@
 </section>
 
 <section class="card" id="card" aria-label="Directions">
-  <button class="handle" id="handle" aria-label="Show more or less of the directions"><span></span></button>
+  <button class="handle" id="handle" aria-expanded="false" aria-label="Show directions">
+    <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </button>
   <div class="peek" id="peek">
     <button class="peek-main" id="peekMain" aria-label="Show the directions"><span class="peek-title" id="peekTitle"></span><span class="peek-sub" id="peekSub"></span></button>
     <button class="peek-cta" id="peekCta">▶ Start</button>
@@ -1332,6 +1339,10 @@ function setSheet(state) {
   if (!isPhone()) state = "open";
   sheetState = state;
   $("card").classList.toggle("collapsed", state === "peek");
+  const h = $("handle"), open = state === "open";
+  h.setAttribute("aria-expanded", open);
+  h.setAttribute("aria-label", open ? "Hide directions" : "Show directions");
+  h.title = open ? "Hide" : "Show more";
   updatePeek();
 }
 function updatePeek() {
