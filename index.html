@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Campus Access Routes</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#4f2683">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="HWS GPS">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="HWS GPS">
 <script>
   // Light or dark: the person's saved choice, otherwise the device setting.
   (function () {
@@ -295,12 +305,24 @@
   .theme-switch:focus-visible { outline: 3px solid var(--hobart-orange); outline-offset: 2px; }
   .map-ctl.busy svg { animation: pulse 1s ease-in-out infinite; color: var(--me); }
   @keyframes pulse { 50% { opacity: .3; } }
+  .offline-banner { position: fixed; z-index: 1004; top: 16px; left: 50%; transform: translateX(-50%); width: min(440px, calc(100% - 24px));
+    display: flex; gap: 12px; align-items: flex-start; padding: 12px 16px; border-radius: 14px; box-shadow: var(--shadow);
+    background: #2b2140; color: #fff; font-size: 14px; line-height: 1.35; animation: drop .25s ease; }
+  .offline-banner[hidden] { display: none; }
+  .offline-banner strong { display: block; font-size: 15px; margin-bottom: 2px; }
+  .offline-banner .ob-icon { font-size: 22px; line-height: 1; }
+  .offline-banner.back { background: var(--ws-green); }
+  @keyframes drop { from { transform: translate(-50%, -12px); opacity: 0; } }
+  /* phones: sit left of the map buttons so they stay usable while offline */
+  @media (max-width: 720px) { .offline-banner { top: calc(var(--search-h, 0px) + 10px); left: 12px; transform: none;
+    width: calc(100% - 96px); } @keyframes drop { from { transform: translateY(-12px); opacity: 0; } } }
+  body.navigating .offline-banner { top: 160px; }
   .notify { position: fixed; z-index: 1003; left: 50%; bottom: 28px; transform: translate(-50%, 20px); max-width: min(420px, calc(100% - 32px));
     background: #1b1a22; color: #fff; padding: 10px 16px; border-radius: 12px; font-size: 14px; box-shadow: var(--shadow);
     opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; text-align: center; }
   .notify.show { opacity: 1; transform: translate(-50%, 0); }
   @media (max-width: 720px) { .notify { bottom: auto; top: calc(var(--search-h, 200px) + 12px); } }
-  @media (prefers-reduced-motion: reduce) { .ts-knob, .theme-switch, .notify { transition: none; } .map-ctl.busy svg { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .offline-banner { animation: none; } .ts-knob, .theme-switch, .notify { transition: none; } .map-ctl.busy svg { animation: none; } }
   /* You: a blue dot, with a beam fanning out the way the phone is facing (or the way you're walking). */
   .me { position: relative; width: 130px; height: 130px; pointer-events: none; }
   .me-dot { position: absolute; left: 54px; top: 54px; width: 22px; height: 22px; border-radius: 50%; background: var(--me);
@@ -474,6 +496,12 @@
 
 <div class="edit-banner" role="status">Editing the map <button id="doneEdit2">Done</button></div>
 <div class="pick-banner" role="status"><span id="pickText">Tap the map to choose a spot</span> <button id="cancelPick">Cancel</button></div>
+
+<div class="offline-banner" id="offlineBanner" role="status" aria-live="polite" hidden>
+  <span class="ob-icon" aria-hidden="true">📵</span>
+  <span><strong id="obTitle">No service · Offline mode</strong>
+  <span id="obText">Routes and the saved campus map still work. Live location may not be available until you're back online.</span></span>
+</div>
 
 <div class="nav-top" id="navTop" role="status" aria-live="polite" aria-atomic="true">
   <div class="nav-icon" id="navIcon" aria-hidden="true">↑</div>
@@ -740,10 +768,16 @@ const THEME_KEY = STORE_KEY + ".theme";
 const isDark = () => document.documentElement.dataset.theme === "dark";
 const styleUrl = dark => `https://tiles.openfreemap.org/styles/${dark ? "dark" : "positron"}`;
 let baseMap = null;
-if (window.maplibregl && L.maplibreGL) {
-  baseMap = L.maplibreGL({ style: styleUrl(isDark()), interactive: false,
-    attribution: '<a href="https://openfreemap.org">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/">OpenMapTiles</a> Data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
-} else {
+// The soft style needs WebGL. Without it (some older phones, locked-down browsers), use plain map tiles instead
+// of letting the map library stop the whole app from loading.
+const hasWebGL = (() => { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; } })();
+if (window.maplibregl && L.maplibreGL && hasWebGL) {
+  try {
+    baseMap = L.maplibreGL({ style: styleUrl(isDark()), interactive: false,
+      attribution: '<a href="https://openfreemap.org">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/">OpenMapTiles</a> Data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
+  } catch (e) { baseMap = null; }
+}
+if (!baseMap) {
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 20, maxNativeZoom: 19, className: "soft-tiles",
     attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
 }
@@ -1614,6 +1648,78 @@ new ResizeObserver(() => document.documentElement.style.setProperty("--search-h"
 matchMedia("(max-width: 720px)").addEventListener("change", () => setSheet(isPhone() ? "peek" : "open"));
 setSheet(isPhone() ? "peek" : "open");
 $("helpBtn").onclick = () => $("help").showModal();
+
+/* ---------- offline mode ----------
+   A service worker (sw.js) saves the app and the campus map, so it opens and routes with no service.
+   The connection is checked every so often (weak service counts as none); a banner says so, and clears itself. */
+if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});
+const net = { offline: false, timer: null, hideTimer: null };
+function setOffline(off) {
+  const b = $("offlineBanner");
+  if (off === net.offline) return;
+  net.offline = off;
+  clearTimeout(net.hideTimer);
+  if (off) {
+    b.classList.remove("back");
+    $("obTitle").textContent = "No service · Offline mode";
+    $("obText").textContent = "Routes and the saved campus map still work. Live location may not be available until you're back online.";
+    b.querySelector(".ob-icon").textContent = "📵";
+    b.hidden = false;
+  } else {
+    b.classList.add("back");
+    $("obTitle").textContent = "Back online";
+    $("obText").textContent = "Live location and map updates are working again.";
+    b.querySelector(".ob-icon").textContent = "📶";
+    b.hidden = false;
+    net.hideTimer = setTimeout(() => { b.hidden = true; }, 3000);
+    refreshMapTiles();
+  }
+  scheduleNetCheck();
+}
+async function checkNet() {
+  if (!navigator.onLine) return setOffline(true);
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 6000);   // slower than 6 s = weak service
+  try {
+    const res = await fetch(`manifest.webmanifest?ping=${Date.now()}`, { cache: "no-store", signal: ctl.signal });
+    setOffline(!res.ok);
+  } catch (e) { setOffline(true); }
+  finally { clearTimeout(t); scheduleNetCheck(); }
+}
+function scheduleNetCheck() {
+  clearTimeout(net.timer);
+  net.timer = setTimeout(() => { if (document.visibilityState === "visible") checkNet(); else scheduleNetCheck(); },
+                         net.offline ? 8000 : 30000);   // check more often while offline, to clear the banner quickly
+}
+window.addEventListener("offline", () => setOffline(true));
+window.addEventListener("online", checkNet);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") checkNet(); });
+if (!navigator.onLine) setOffline(true); else scheduleNetCheck();
+
+// After reconnecting, redraw map tiles that failed while offline.
+function refreshMapTiles() {
+  const m = baseMap && baseMap.getMaplibreMap();
+  try { const sc = m && m.style && m.style.sourceCaches && m.style.sourceCaches.openmaptiles; if (sc) sc.reload(); } catch (e) {}
+}
+// Save the campus and downtown map (both styles) once, so it's there the first time service drops.
+function warmMapCache() {
+  const m = baseMap && baseMap.getMaplibreMap();
+  if (!m || !navigator.onLine || !("serviceWorker" in navigator)) return;
+  const done = (() => { try { return localStorage.getItem(STORE_KEY + ".mapSaved"); } catch (e) { return "x"; } })();
+  if (done === "v1") return;
+  const src = m.getSource("openmaptiles"), tpl = src && src.tiles && src.tiles[0];
+  if (!tpl) return;
+  const urls = [styleUrl(false), styleUrl(true)];
+  const lon2x = (lon, z) => Math.floor((lon + 180) / 360 * 2 ** z);
+  const lat2y = (lat, z) => { const r = lat * Math.PI / 180; return Math.floor((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * 2 ** z); };
+  for (let z = 10; z <= Math.min(src.maxzoom || 14, 15); z++)
+    for (let x = lon2x(-77.0, z); x <= lon2x(-76.97, z); x++)
+      for (let y = lat2y(42.875, z); y <= lat2y(42.845, z); y++)
+        urls.push(tpl.replace("{z}", z).replace("{x}", x).replace("{y}", y));
+  Promise.all(urls.map(u => fetch(u).catch(() => null))).then(rs => {
+    if (rs.every(Boolean)) { try { localStorage.setItem(STORE_KEY + ".mapSaved", "v1"); } catch (e) {} }
+  });
+}
+if (baseMap) baseMap.getMaplibreMap().once("idle", () => navigator.serviceWorker && navigator.serviceWorker.ready.then(warmMapCache));
 
 /* ---------- laptop only: QR code to open the app on a phone ---------- */
 const PUBLIC_URL = "https://connorplowers.github.io/campus-access-routes/";

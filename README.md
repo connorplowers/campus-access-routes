@@ -27,6 +27,16 @@ Add `?simulate` to the address, e.g. `http://localhost:8765/?simulate`. A fake p
 current route at 3× walking speed. In the browser console, `sim.off = 60` pushes it 60 m off the route
 to test rerouting.
 
+## Home-screen app and offline mode
+
+- **Icon and name:** `manifest.webmanifest` and the `icons/` folder make "Add to Home Screen" use the HWS GPS icon
+  (`icons/icon.svg`, exported to PNG sizes) and the name "HWS GPS".
+- **Offline:** `sw.js` (a service worker) saves the app, campus data, map libraries and the campus/downtown map on the
+  first visit. With weak or no service the app still opens, shows the saved map and plans routes. A banner says
+  "No service · Offline mode" and switches to "Back online" by itself when the connection returns (checked every
+  30 s, every 8 s while offline). Change `VERSION` in `sw.js` if you add files the app needs offline.
+- If a phone can't run the soft map style (no WebGL), the app uses plain OpenStreetMap tiles instead.
+
 ## Files
 
 - `index.html`: the app (map, route finder, directions, live navigation, editor)
