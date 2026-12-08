@@ -51,6 +51,9 @@ to test rerouting.
   safer (South Main Street and Seneca Street for walking downtown). Routes favour them, and their separately mapped
   sidewalks are named after them. South Main Street's sidewalks have gaps in OpenStreetMap, so the street line itself
   is used to keep the route connected.
+- **Facing direction:** a blue beam on your location dot shows which way the phone is pointing, from the compass
+  (iPhone asks to allow "motion and orientation" on the first tap of Start or the location button). Without a compass
+  reading it shows the direction you're walking.
 - **Live directions:** each GPS fix is matched to the nearest point on the route. The banner shows the next turn and
   the distance to it, spoken directions announce each turn (mute with 🔊), and the screen is kept awake where the
   browser allows it. Three fixes in a row more than ~25 m from the route trigger a new route from where you are.

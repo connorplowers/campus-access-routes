@@ -301,10 +301,15 @@
   .notify.show { opacity: 1; transform: translate(-50%, 0); }
   @media (max-width: 720px) { .notify { bottom: auto; top: calc(var(--search-h, 200px) + 12px); } }
   @media (prefers-reduced-motion: reduce) { .ts-knob, .theme-switch, .notify { transition: none; } .map-ctl.busy svg { animation: none; } }
-  .me { position: relative; width: 22px; height: 22px; }
-  .me-dot { position: absolute; inset: 0; border-radius: 50%; background: var(--me); border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
-  .me-arrow { position: absolute; left: 50%; top: 50%; width: 0; height: 0; margin: -26px 0 0 -9px; display: none;
-    border-left: 9px solid transparent; border-right: 9px solid transparent; border-bottom: 16px solid var(--me); transform-origin: 9px 26px; }
+  /* You: a blue dot, with a beam fanning out the way the phone is facing (or the way you're walking). */
+  .me { position: relative; width: 130px; height: 130px; pointer-events: none; }
+  .me-dot { position: absolute; left: 54px; top: 54px; width: 22px; height: 22px; border-radius: 50%; background: var(--me);
+    border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
+  .me-beam { position: absolute; inset: 0; display: none; border-radius: 50%;
+    background: conic-gradient(from -30deg, rgba(26,115,232,.8) 0deg 60deg, transparent 60deg);
+    -webkit-mask-image: radial-gradient(circle, #000 10%, rgba(0,0,0,.8) 35%, transparent 70%);
+            mask-image: radial-gradient(circle, #000 10%, rgba(0,0,0,.8) 35%, transparent 70%); }
+  .me.has-heading .me-beam { display: block; }
   .sim-tag { position: fixed; z-index: 1003; left: 8px; top: 50%; background: #1b1a22; color: #fff; font-size: 11px; padding: 3px 8px; border-radius: 6px; opacity: .8; }
 
   /* ---------- phones: search fixed at the top, route sheet at the bottom ----------
@@ -899,6 +904,7 @@ const LocateCtl = L.Control.extend({ options: { position: "topright" }, onAdd() 
   L.DomEvent.disableClickPropagation(b);
   b.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
   b.onclick = () => {
+    startCompass();
     if (b.classList.contains("busy")) return;
     b.classList.add("busy"); notify("Finding your location…", 15000);
     geo.once(fix => {
@@ -975,7 +981,48 @@ function geoErrorText(err) {
 }
 
 let me = null, meAcc = null, lastFix = null, bgWatch = null;
-const meIcon = L.divIcon({ className: "", iconSize: [22, 22], iconAnchor: [11, 11], html: '<div class="me"><div class="me-arrow"></div><div class="me-dot"></div></div>' });
+const meIcon = L.divIcon({ className: "", iconSize: [130, 130], iconAnchor: [65, 65], html: '<div class="me"><div class="me-beam"></div><div class="me-dot"></div></div>' });
+
+/* ---------- compass: which way the phone is facing ----------
+   iPhone (Safari) gives webkitCompassHeading after the person allows "motion and orientation" (asked on a tap).
+   Android (Chrome) gives an absolute alpha angle. Readings are smoothed so the beam doesn't jitter. */
+const facing = { started: false, heading: null, lastAt: 0 };
+function startCompass() {
+  if (facing.started || typeof DeviceOrientationEvent === "undefined") return;
+  const listen = () => {
+    facing.started = true;
+    const onTurn = e => {
+      let h = null;
+      if (typeof e.webkitCompassHeading === "number" && !isNaN(e.webkitCompassHeading)) h = e.webkitCompassHeading;
+      else if (e.absolute && typeof e.alpha === "number") h = 360 - e.alpha;
+      if (h == null) return;
+      const screenTurn = (screen.orientation && screen.orientation.angle) || window.orientation || 0;
+      h = (h + screenTurn + 360) % 360;
+      if (facing.heading == null) facing.heading = h;
+      else { const d = ((h - facing.heading + 540) % 360) - 180; facing.heading = (facing.heading + d * 0.25 + 360) % 360; }
+      facing.lastAt = Date.now();
+      drawHeading();
+    };
+    window.addEventListener("ondeviceorientationabsolute" in window ? "deviceorientationabsolute" : "deviceorientation", onTurn);
+  };
+  // iOS 13+ needs permission, and it must be asked during a tap.
+  if (typeof DeviceOrientationEvent.requestPermission === "function") {
+    DeviceOrientationEvent.requestPermission().then(state => { if (state === "granted") listen(); }).catch(() => listen());
+  } else listen();
+}
+let headingFrame = 0;
+function drawHeading() {
+  if (headingFrame) return;
+  headingFrame = requestAnimationFrame(() => {
+    headingFrame = 0;
+    const el = me && me.getElement() && me.getElement().querySelector(".me");
+    if (!el) return;
+    const fresh = facing.heading != null && Date.now() - facing.lastAt < 3000;   // compass first, then walking direction
+    const h = fresh ? facing.heading : (lastFix && lastFix.heading);
+    el.classList.toggle("has-heading", h != null);
+    if (h != null) el.querySelector(".me-beam").style.transform = `rotate(${h}deg)`;
+  });
+}
 function showMe(fix) {
   if (lastFix && fix.heading == null && dist(lastFix.p, fix.p) > 3) fix.heading = bearing(lastFix.p, fix.p);
   lastFix = fix;
@@ -983,8 +1030,7 @@ function showMe(fix) {
     meAcc = L.circle(fix.p, { radius: fix.acc || 10, color: colorOf("var(--me)"), weight: 1, fillColor: colorOf("var(--me)"), fillOpacity: 0.12, interactive: false }).addTo(map);
     me = L.marker(fix.p, { icon: meIcon, interactive: false, keyboard: false, zIndexOffset: 1000 }).addTo(map);
   } else { me.setLatLng(fix.p); meAcc.setLatLng(fix.p).setRadius(fix.acc || 10); }
-  const arrow = me.getElement() && me.getElement().querySelector(".me-arrow");
-  if (arrow) { arrow.style.display = fix.heading == null ? "none" : "block"; if (fix.heading != null) arrow.style.transform = `rotate(${fix.heading}deg)`; }
+  drawHeading();
 }
 function startBgWatch() { if (bgWatch == null && !SIM) bgWatch = geo.watch(showMe, () => {}); }
 function locate(onFix, onFail) {
@@ -1073,6 +1119,7 @@ function pickItem(which, it) {
   if (it.kind === "building") return choose(which, { type: "building", b: it.b, name: it.b.name });
   if (it.kind === "pick") return startPicking(which);
   if (it.kind === "gps") {
+    startCompass();
     closeList(which);
     inputs[which].value = "Finding your location…";
     locate(p => choose(which, { type: "point", latlng: p, name: "Your location" }),
@@ -1410,6 +1457,7 @@ const spokenStep = st => st.text.replace(/^Head (\w+) on/, "Head $1 along").repl
 
 function startNav() {
   if (!currentRoute) return;
+  startCompass();
   const begin = fix => {
     if (!SIM && dist(fix.p, campusCenter) > 2500) {
       return toast(`Live directions work on campus. You're about ${fmtDist(dist(fix.p, campusCenter))} away right now.`);
