@@ -30,7 +30,7 @@ to test rerouting.
 ## Files
 
 - `index.html`: the app (map, route finder, directions, live navigation, editor)
-- `data/osm-raw.json`: OpenStreetMap download for the campus area
+- `data/osm-raw.json`: OpenStreetMap download for campus and the walk downtown. Refresh it with `tools/download_osm.sh`
 - `data/campus-graph.js`: walkway network built from it
 - `tools/build_graph.py`: rebuilds the network: `python3 tools/build_graph.py data/osm-raw.json data/campus-graph.js`
 - `tools/make_places.py` → `data/campus-places.json`: building names checked against the official HWS campus map

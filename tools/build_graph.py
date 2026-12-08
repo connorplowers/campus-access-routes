@@ -16,8 +16,12 @@ from collections import defaultdict
 WALKABLE = {
     "footway", "path", "steps", "pedestrian", "living_street", "service",
     "residential", "track", "corridor", "unclassified", "tertiary", "cycleway",
+    "secondary", "primary",   # main streets: walked on their sidewalks, e.g. downtown along Main and Seneca
 }
 NO_FOOT = {"no", "private"}
+# Named buildings inside this box are included automatically. Outside it (downtown), only buildings
+# listed in data/campus-places.json are, so shops and restaurants don't fill the search.
+CAMPUS_BOX = (42.849, -76.996, 42.865, -76.976)   # south, west, north, east
 
 
 def main(src, dst):
@@ -92,6 +96,9 @@ def main(src, dst):
             continue
         lat = sum(p[0] for p in outline) / len(outline)
         lon = sum(p[1] for p in outline) / len(outline)
+        s, w_, n, e = CAMPUS_BOX
+        if wid not in names and not (s <= lat <= n and w_ <= lon <= e):
+            continue
         buildings.append({
             "id": f"w{w['id']}",
             "name": name,

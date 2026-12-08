@@ -45,6 +45,8 @@ NAMES = {
     825974896: "Counseling Center", 1096389318: "Harris House", 825974319: "Hubbs Health Center",
     825974512: "LGBTQ+ Resource Center", 1096822145: "Thomas B. Poole '61 and Family Sports Dome",
     1096780061: "Kappa Sigma", 1096780062: "Kappa Alpha", 1096780060: "Delta Chi", 1146044402: "Phi Sigma Kappa",
+    # downtown Geneva (outside the campus box, so it must be listed here to be included)
+    503890492: "Smith Opera House",
 }
 
 # OSM buildings near campus that aren't college buildings.
@@ -84,6 +86,7 @@ KEYWORDS = {
     1096402705: "gym fitness sports recreation weights", 578630734: "security police help",
     578632970: "visit tours", 578630749: "bookstore books", 578630740: "rowing lake boathouse",
     825974319: "health nurse doctor clinic", 825974896: "counseling mental health",
+    503890492: "the smith theater theatre movies films concerts shows downtown seneca street",
 }
 
 # Open spaces and fields from the HWS map. OSM has no building outline for these, so they are points.

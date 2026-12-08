@@ -439,7 +439,7 @@ const FLAGS = {
   blocked: { label: "Blocked",   color: "var(--blocked)" },
 };
 const ROUGH = new Set(["gravel","fine_gravel","grass","dirt","ground","earth","mud","sand","unpaved","woodchips","pebblestone","compacted"]);
-const ROADS = new Set(["residential","service","tertiary","unclassified","living_street"]);
+const ROADS = new Set(["residential","service","tertiary","unclassified","living_street","secondary","primary"]);
 
 /* ---------- saved edits ---------- */
 let edits = { segments: {}, entrances: [] };
@@ -579,7 +579,7 @@ const fmtDist = m => { const ft = m * 3.281; return ft < 1000 ? `${Math.round(ft
 function pathDesc(s) {
   if (s.name) return s.name;
   return { steps: "the stairs", footway: "the walkway", path: "the path", pedestrian: "the plaza",
-           service: "the service drive", residential: "the street", track: "the track" }[s.kind] || "the path";
+           service: "the service drive", residential: "the street", tertiary: "the street", secondary: "the street", primary: "the street", track: "the track" }[s.kind] || "the path";
 }
 function landmark(p) { const b = nearestBuilding(p, 35); return b ? ` by ${b.name}` : ""; }
 function turnOf(delta) {
@@ -1009,6 +1009,7 @@ const POPULAR = [
   ["🎓", "Admissions Center", "Visits, tours and financial aid"],
   ["🛍", "Sherrill Hall & College Store", "Bookstore"],
   ["🛡", "Campus Safety", "Help and security"],
+  ["🎬", "Smith Opera House", "Downtown: films and live shows"],
 ];
 function renderEmpty() {
   if (places.from && places.to) return;
